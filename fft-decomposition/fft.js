@@ -162,15 +162,21 @@
       }
       s =
         "0.6·sin(2·π·3·t + π/6) + 0.3·sin(2·π·8·t) + 0.5·sin(2·π·12·t − π/3)";
-    } else if (i === 4) {
+    } else if (i === 4 || i === 5) {
+      // Same tones for both; only option 4 adds noise
       for (let j = 0; j < t.length; j++) {
-        const noise = rand() * 2 - 1;
         y[j] =
           Math.sin(2 * Math.PI * 7 * t[j]) +
-          0.7 * Math.sin(2 * Math.PI * 15 * t[j] + Math.PI / 5) +
-          0.3 * noise;
+          0.7 * Math.sin(2 * Math.PI * 15 * t[j] + Math.PI / 5);
       }
-      s = "sin(2·π·7·t) + 0.7·sin(2·π·15·t + π/5) + noise";
+      if (i === 4) {
+        for (let j = 0; j < t.length; j++) {
+          y[j] += 0.3 * (rand() * 2 - 1);
+        }
+        s = "sin(2·π·7·t) + 0.7·sin(2·π·15·t + π/5) + noise";
+      } else {
+        s = "sin(2·π·7·t) + 0.7·sin(2·π·15·t + π/5)";
+      }
     }
     return { t, y, s, nmax: nmaxRaw, tmax: T };
   }
