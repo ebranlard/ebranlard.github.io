@@ -81,9 +81,15 @@
     return { freqs, amplitudes, phases, components, nFreq };
   }
 
+  function clampSamples(n) {
+    return Math.max(64, Math.min(2048, Math.round(n)));
+  }
+
   /** Rough Kaimal-like wind surrogate: low-frequency colored noise. */
-  function windLikeSignal() {
-    const t = linspace(0, 10, 1000, true);
+  function windLikeSignal(tmax, nmax) {
+    const T = tmax == null || !(tmax > 0) ? 10 : tmax;
+    const nPts = clampSamples(T * 100); // ~100 Hz, matches original 1000@10s
+    const t = linspace(0, T, nPts, true);
     const rand = mulberry32(0);
     const N = t.length;
     const y = new Float64Array(N);
@@ -106,18 +112,35 @@
       t,
       y,
       s: "wind-like (Kaimal-ish surrogate)",
-      nmax: 100,
+      nmax: nmax == null || !(nmax >= 0) ? 100 : Math.floor(nmax),
+      tmax: T,
     };
   }
 
-  function getSignal(i) {
-    const rand = mulberry32(0);
-    if (i === 0) return windLikeSignal();
+  function defaultTmax(i) {
+    return i === 0 ? 10 : 1;
+  }
 
-    const t = linspace(0, 1, 500, false);
+  function defaultNmax(i) {
+    return i === 0 ? 100 : 5;
+  }
+
+  function getSignal(i, opts) {
+    opts = opts || {};
+    const rand = mulberry32(0);
+    const T =
+      opts.tmax != null && opts.tmax > 0 ? Number(opts.tmax) : defaultTmax(i);
+    const nmaxRaw =
+      opts.nmax != null && opts.nmax >= 0
+        ? Math.floor(Number(opts.nmax))
+        : defaultNmax(i);
+
+    if (i === 0) return windLikeSignal(T, nmaxRaw);
+
+    const nPts = clampSamples(T * 500); // ~500 Hz, matches original 500@1s
+    const t = linspace(0, T, nPts, false);
     let y = new Float64Array(t.length);
     let s = "";
-    let nmax = 5;
 
     if (i === 1) {
       for (let j = 0; j < t.length; j++) {
@@ -149,7 +172,7 @@
       }
       s = "sin(2·π·7·t) + 0.7·sin(2·π·15·t + π/5) + noise";
     }
-    return { t, y, s, nmax };
+    return { t, y, s, nmax: nmaxRaw, tmax: T };
   }
 
   function dominantOrder(amplitudes, continuous) {
@@ -160,6 +183,8 @@
 
   global.FFTDemo = {
     getSignal,
+    defaultTmax,
+    defaultNmax,
     fftComponents,
     dominantOrder,
   };

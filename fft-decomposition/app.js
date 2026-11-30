@@ -2,6 +2,8 @@ const formulaEl = document.getElementById("signalFormula");
 const signalSelect = document.getElementById("signalSelect");
 const nSlider = document.getElementById("nSlider");
 const nValue = document.getElementById("nValue");
+const nmaxEl = document.getElementById("nmax");
+const tmaxEl = document.getElementById("tmax");
 const xlogEl = document.getElementById("xlog");
 const ylogEl = document.getElementById("ylog");
 const xlimEl = document.getElementById("xlim");
@@ -270,9 +272,30 @@ function updateN() {
   phaseChart.update("none");
 }
 
-function loadSignal() {
+function readOpts() {
+  const nmax = Number(nmaxEl.value);
+  const tmax = Number(tmaxEl.value);
+  return {
+    nmax: Number.isFinite(nmax) && nmax >= 0 ? nmax : undefined,
+    tmax: Number.isFinite(tmax) && tmax > 0 ? tmax : undefined,
+  };
+}
+
+function syncDefaultsForSignal(i, force) {
+  if (force || !nmaxEl.value) nmaxEl.value = String(window.FFTDemo.defaultNmax(i));
+  if (force || !tmaxEl.value) tmaxEl.value = String(window.FFTDemo.defaultTmax(i));
+}
+
+function loadSignal(resetDefaults) {
   const i = Number(signalSelect.value);
-  const sig = window.FFTDemo.getSignal(i);
+  if (resetDefaults) syncDefaultsForSignal(i, true);
+  const sig = window.FFTDemo.getSignal(i, readOpts());
+  // Cap nmax at available FFT bins once signal length is known
+  const nFreq = Math.floor(sig.t.length / 2) + 1;
+  if (sig.nmax > nFreq - 1) {
+    sig.nmax = Math.max(0, nFreq - 1);
+    nmaxEl.value = String(sig.nmax);
+  }
   cache = { signal: sig };
   formulaEl.textContent = `Signal: x(t) = ${sig.s}`;
   rebuildSpectrum();
@@ -280,8 +303,11 @@ function loadSignal() {
 
 function boot() {
   makeCharts();
-  signalSelect.addEventListener("change", loadSignal);
+  signalSelect.addEventListener("change", () => loadSignal(true));
   nSlider.addEventListener("input", updateN);
+  for (const el of [nmaxEl, tmaxEl]) {
+    el.addEventListener("change", () => loadSignal(false));
+  }
   for (const el of [xlogEl, ylogEl, goodPhaseEl, continuousEl]) {
     el.addEventListener("change", () => {
       if (el === goodPhaseEl || el === continuousEl) rebuildSpectrum();
@@ -297,7 +323,7 @@ function boot() {
     ampChart.update("none");
     phaseChart.update("none");
   });
-  loadSignal();
+  loadSignal(true);
 }
 
 boot();

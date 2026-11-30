@@ -105,6 +105,13 @@ label, .slider-label {
   font-weight: 500;
   margin-bottom: 0.85rem;
 }
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.row-2 label { margin-bottom: 0; }
 label.check {
   flex-direction: row;
   align-items: center;
