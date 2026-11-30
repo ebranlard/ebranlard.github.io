@@ -192,8 +192,10 @@ function rebuildSpectrum() {
     {
       label: "Reconstruction",
       data: xy(tArr, new Array(tArr.length).fill(0)),
-      borderColor: "#111827",
+      borderColor: "#000000",
       backgroundColor: "transparent",
+      borderDash: [6, 4],
+      borderWidth: 2.25,
       order: 1,
     },
   ];

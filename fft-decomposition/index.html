@@ -16,12 +16,13 @@
     <div class="brand-block">
       <p class="eyebrow">Fourier teaching demo</p>
       <h1>FFT Decomposition</h1>
-      <p class="lede" id="signalFormula">Select a signal, then add spectral components with the slider.</p>
+      <p class="lede">Select a signal, then add spectral components with the slider.</p>
     </div>
   </header>
 
   <main class="layout">
     <section class="panel charts">
+      <p class="signal-formula" id="signalFormula">Signal: x(t) = …</p>
       <div class="chart-wrap"><canvas id="timeChart"></canvas></div>
       <div class="chart-wrap"><canvas id="ampChart"></canvas></div>
       <div class="chart-wrap"><canvas id="phaseChart"></canvas></div>
@@ -55,7 +56,7 @@
       <label class="check"><input type="checkbox" id="goodPhase" checked /> use FFT phases in reconstruction</label>
       <label class="check"><input type="checkbox" id="continuous" /> take first n bins (else dominant amplitudes)</label>
 
-      <p class="hint">Black = reconstruction / selected bins. Light = full signal / full spectrum.</p>
+      <p class="hint">Dashed black = reconstruction / selected bins. Blue = full signal / full spectrum.</p>
     </aside>
   </main>
 

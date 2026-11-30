@@ -72,6 +72,15 @@ html, body {
   backdrop-filter: blur(8px);
 }
 .charts { padding: 1rem 1.1rem 1.2rem; }
+.signal-formula {
+  margin: 0 0 0.85rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
 .chart-wrap {
   position: relative;
   height: min(26vh, 220px);
