@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chopsticks — Arm Dynamics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand-block">
+      <p class="eyebrow">Catch-tower structural dynamics</p>
+      <h1>Chopsticks</h1>
+      <p class="lede">Compare a soft second-order arm model with a multi-DOF rigid + joint-play + bending model. Both ring about the same quintic reference after the rigid baseline clamps.</p>
+    </div>
+    <div class="status" id="status">Ready</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel chart-panel">
+      <div class="panel-head">
+        <h2>Angle response</h2>
+        <p>Reference, simple model, and multi-DOF arm angle (θ<sub>r</sub> + δ + η)</p>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="angleChart"></canvas>
+      </div>
+
+      <div class="anim-block">
+        <div class="panel-head">
+          <h2>Top-view chopsticks</h2>
+          <p>Mirrored arms about the tower centerline · plan view</p>
+        </div>
+        <div class="anim-stage">
+          <canvas id="armCanvas" aria-label="Top-view mirrored chopsticks animation"></canvas>
+        </div>
+        <div class="anim-controls">
+          <button type="button" id="animPlay" class="ghost">Pause</button>
+          <label class="inline">Model
+            <select id="animModel">
+              <option value="theta_arm">Multi-DOF θ_arm</option>
+              <option value="theta_simple">Simple model</option>
+              <option value="theta_ref">Reference</option>
+            </select>
+          </label>
+          <label class="inline">Speed
+            <select id="animSpeed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </label>
+          <label class="inline grow">Time
+            <input type="range" id="animTime" min="0" max="40" step="0.01" value="0" />
+          </label>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="panel-head">
+          <h2>Multi-DOF internals</h2>
+          <p>θ<sub>r</sub>, joint play δ, and bending η after / during clamp</p>
+        </div>
+        <div class="chart-wrap secondary">
+          <canvas id="detailChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel controls">
+      <h2>Parameters</h2>
+      <form id="simForm">
+        <label class="span-2">Drive mode
+          <select name="drive_mode">
+            <option value="prescribed">Operating forcing (θ_r = θ_ref, then clamp)</option>
+            <option value="tau_ff">Torque τ_ff = J_tot · θ̈_ref, then clamp</option>
+          </select>
+        </label>
+        <label>Target angle [deg]
+          <input type="number" name="theta_target_deg" step="1" />
+        </label>
+        <label>Maneuver start [s]
+          <input type="number" name="t_start" step="0.1" />
+        </label>
+        <label>Maneuver duration [s]
+          <input type="number" name="t_dur" step="0.1" />
+        </label>
+        <label>Horizon [s]
+          <input type="number" name="t_final" step="1" />
+        </label>
+        <label>Damping ζ
+          <input type="number" name="zeta" step="0.005" />
+        </label>
+        <label>Joint stiffness k<sub>j</sub>
+          <input type="number" name="kj" step="1e7" />
+        </label>
+        <label>Bending rigidity EI
+          <input type="number" name="EI" step="1e8" />
+        </label>
+        <label>Linear density m<sub>L</sub>
+          <input type="number" name="m_L" step="50" />
+        </label>
+        <label>Length L [m]
+          <input type="number" name="L" step="1" />
+        </label>
+        <label>Hub inertia J<sub>h</sub>
+          <input type="number" name="Jh" step="1000" />
+        </label>
+        <label>Bending modes
+          <input type="number" name="n_modes" min="1" max="3" step="1" />
+        </label>
+        <button type="submit" id="runBtn">Run comparison</button>
+      </form>
+
+      <dl class="metrics" id="metrics">
+        <div><dt>Simple ω<sub>n</sub></dt><dd>—</dd></div>
+        <div><dt>Multi soft ω</dt><dd>—</dd></div>
+        <div><dt>Clamp time</dt><dd>—</dd></div>
+        <div><dt>θ<sub>r</sub> lock</dt><dd>—</dd></div>
+      </dl>
+      <p class="hint" id="driveHint">
+        <strong>prescribed</strong> enforces θ<sub>r</sub>=θ<sub>ref</sub>.
+        <strong>tau_ff</strong> applies the rigid feedforward torque to a free θ<sub>r</sub> — related, not identical.
+      </p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>Simulation runs in your browser. τ<sub>ff</sub> = J<sub>tot</sub> θ̈<sub>ref</sub> · At torque drop-off, θ<sub>r</sub> clamps; δ and η keep ringing about the locked baseline.</p>
+  </footer>
+  <script src="simulate.js"></script>
+  <script src="animation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

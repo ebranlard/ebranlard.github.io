@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FFT Decomposition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand-block">
+      <p class="eyebrow">Fourier teaching demo</p>
+      <h1>FFT Decomposition</h1>
+      <p class="lede" id="signalFormula">Select a signal, then add spectral components with the slider.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel charts">
+      <div class="chart-wrap"><canvas id="timeChart"></canvas></div>
+      <div class="chart-wrap"><canvas id="ampChart"></canvas></div>
+      <div class="chart-wrap"><canvas id="phaseChart"></canvas></div>
+    </section>
+
+    <aside class="panel controls">
+      <h2>Controls</h2>
+      <label>Signal
+        <select id="signalSelect">
+          <option value="0">0 · Wind-like (Kaimal-ish)</option>
+          <option value="1">1 · Single tone</option>
+          <option value="2" selected>2 · Two tones</option>
+          <option value="3">3 · Three sines</option>
+          <option value="4">4 · Two sines + noise</option>
+        </select>
+      </label>
+
+      <label class="slider-label">Components n = <strong id="nValue">0</strong>
+        <input type="range" id="nSlider" min="0" max="20" step="1" value="0" />
+      </label>
+
+      <fieldset>
+        <legend>Amplitude / phase axes</legend>
+        <label class="check"><input type="checkbox" id="xlog" /> log x</label>
+        <label class="check"><input type="checkbox" id="ylog" /> log y (amplitude)</label>
+        <label>xlim (Hz, blank = auto)
+          <input type="number" id="xlim" min="0.001" step="0.1" placeholder="e.g. 15" />
+        </label>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" id="goodPhase" checked /> use FFT phases in reconstruction</label>
+      <label class="check"><input type="checkbox" id="continuous" /> take first n bins (else dominant amplitudes)</label>
+
+      <p class="hint">Black = reconstruction / selected bins. Light = full signal / full spectrum.</p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>Browser port of the class FFTDecomposition notebook · <a href="../">ebranlard.github.io</a></p>
+  </footer>
+  <script src="fft.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
