@@ -11,14 +11,17 @@ const continuousEl = document.getElementById("continuous");
 let timeChart, ampChart, phaseChart;
 let cache = null;
 
+const fontFamily = "'IBM Plex Sans', sans-serif";
+const titleFont = { family: "'Syne', sans-serif", size: 14, weight: "700" };
+
 const commonOpts = {
   responsive: true,
   maintainAspectRatio: false,
   animation: { duration: 0 },
-  elements: { point: { radius: 0 }, line: { borderWidth: 1.6 } },
+  interaction: { mode: "index", intersect: false },
   plugins: {
     legend: {
-      labels: { boxWidth: 10, font: { family: "'IBM Plex Sans', sans-serif", size: 11 } },
+      labels: { boxWidth: 10, font: { family: fontFamily, size: 11 } },
     },
   },
 };
@@ -26,21 +29,32 @@ const commonOpts = {
 function makeCharts() {
   timeChart = new Chart(document.getElementById("timeChart"), {
     type: "line",
-    data: { datasets: [] },
+    data: { labels: [], datasets: [] },
     options: {
       ...commonOpts,
+      elements: {
+        point: { radius: 0 },
+        line: { borderWidth: 2, tension: 0 },
+      },
       plugins: {
         ...commonOpts.plugins,
         title: {
           display: true,
           text: "Time Domain Signal",
           align: "start",
-          font: { family: "'Syne', sans-serif", size: 14, weight: "700" },
+          font: titleFont,
         },
       },
       scales: {
-        x: { title: { display: true, text: "t" }, grid: { color: "rgba(26,31,28,0.06)" } },
-        y: { grid: { color: "rgba(26,31,28,0.06)" } },
+        x: {
+          type: "linear",
+          title: { display: true, text: "t [s]" },
+          grid: { color: "rgba(26,31,28,0.06)" },
+        },
+        y: {
+          type: "linear",
+          grid: { color: "rgba(26,31,28,0.06)" },
+        },
       },
     },
   });
@@ -50,18 +64,29 @@ function makeCharts() {
     data: { datasets: [] },
     options: {
       ...commonOpts,
+      elements: {
+        point: { radius: 0 },
+        line: { borderWidth: 1.6, tension: 0 },
+      },
       plugins: {
         ...commonOpts.plugins,
         title: {
           display: true,
           text: "FFT Amplitude Spectrum",
           align: "start",
-          font: { family: "'Syne', sans-serif", size: 14, weight: "700" },
+          font: titleFont,
         },
       },
       scales: {
-        x: { title: { display: true, text: "Frequency [Hz]" }, grid: { color: "rgba(26,31,28,0.06)" } },
-        y: { grid: { color: "rgba(26,31,28,0.06)" } },
+        x: {
+          type: "linear",
+          title: { display: true, text: "Frequency [Hz]" },
+          grid: { color: "rgba(26,31,28,0.06)" },
+        },
+        y: {
+          type: "linear",
+          grid: { color: "rgba(26,31,28,0.06)" },
+        },
       },
     },
   });
@@ -71,18 +96,27 @@ function makeCharts() {
     data: { datasets: [] },
     options: {
       ...commonOpts,
+      elements: {
+        point: { radius: 0 },
+        line: { borderWidth: 1.6, tension: 0 },
+      },
       plugins: {
         ...commonOpts.plugins,
         title: {
           display: true,
           text: "FFT Phase Spectrum",
           align: "start",
-          font: { family: "'Syne', sans-serif", size: 14, weight: "700" },
+          font: titleFont,
         },
       },
       scales: {
-        x: { title: { display: true, text: "Frequency [Hz]" }, grid: { color: "rgba(26,31,28,0.06)" } },
+        x: {
+          type: "linear",
+          title: { display: true, text: "Frequency [Hz]" },
+          grid: { color: "rgba(26,31,28,0.06)" },
+        },
         y: {
+          type: "linear",
           min: -180,
           max: 180,
           ticks: { stepSize: 90 },
@@ -110,11 +144,14 @@ function applyAxisOptions() {
     }
   }
   ampChart.options.scales.y.type = ylog ? "logarithmic" : "linear";
-  if (ylog) {
-    ampChart.options.scales.y.min = 1e-4;
-  } else {
-    delete ampChart.options.scales.y.min;
-  }
+  if (ylog) ampChart.options.scales.y.min = 1e-4;
+  else delete ampChart.options.scales.y.min;
+}
+
+function xy(xs, ys) {
+  const out = new Array(xs.length);
+  for (let i = 0; i < xs.length; i++) out[i] = { x: xs[i], y: ys[i] };
+  return out;
 }
 
 function rebuildSpectrum() {
@@ -124,7 +161,6 @@ function rebuildSpectrum() {
   const fft = window.FFTDemo.fftComponents(sig.t, sig.y, null, goodPhase);
   const I = window.FFTDemo.dominantOrder(fft.amplitudes, continuous);
 
-  // Zero tiny phases for display (notebook behavior)
   const phasesDeg = Array.from(fft.phases, (p, i) =>
     fft.amplitudes[i] < 1e-3 ? 0 : (p * 180) / Math.PI
   );
@@ -140,23 +176,24 @@ function rebuildSpectrum() {
   if (Number(nSlider.value) > sig.nmax) nSlider.value = String(sig.nmax);
   nValue.textContent = nSlider.value;
 
-  // Full spectra (light)
-  const tPts = Array.from(sig.t, (x, i) => ({ x, y: sig.y[i] }));
-  const ampPts = Array.from(fft.freqs, (x, i) => ({ x: Math.max(x, 1e-9), y: Math.max(fft.amplitudes[i], 1e-12) }));
-  const phPts = Array.from(fft.freqs, (x, i) => ({ x: Math.max(x, 1e-9), y: phasesDeg[i] }));
+  const tArr = Array.from(sig.t);
+  const yArr = Array.from(sig.y);
+  const fArr = Array.from(fft.freqs, (f) => Math.max(f, 1e-12));
+  const aArr = Array.from(fft.amplitudes, (a) => Math.max(a, 1e-12));
 
   timeChart.data.datasets = [
     {
       label: "Original Signal",
-      data: tPts,
-      borderColor: "rgba(147, 197, 253, 0.95)",
+      data: xy(tArr, yArr),
+      borderColor: "#3b82f6",
       backgroundColor: "transparent",
       order: 2,
     },
     {
       label: "Reconstruction",
-      data: tPts.map((p) => ({ x: p.x, y: 0 })),
+      data: xy(tArr, new Array(tArr.length).fill(0)),
       borderColor: "#111827",
+      backgroundColor: "transparent",
       order: 1,
     },
   ];
@@ -164,15 +201,16 @@ function rebuildSpectrum() {
   ampChart.data.datasets = [
     {
       label: "Amplitude Spectrum",
-      data: ampPts,
-      borderColor: "rgba(147, 197, 253, 0.95)",
+      data: xy(fArr, aArr),
+      borderColor: "#93c5fd",
       order: 2,
     },
     {
       label: "Selected",
       data: [],
       showLine: false,
-      pointRadius: 3.5,
+      pointRadius: 4,
+      pointHoverRadius: 5,
       borderColor: "#111827",
       backgroundColor: "#111827",
       order: 1,
@@ -182,15 +220,16 @@ function rebuildSpectrum() {
   phaseChart.data.datasets = [
     {
       label: "Phase Spectrum",
-      data: phPts,
-      borderColor: "rgba(147, 197, 253, 0.95)",
+      data: xy(fArr, phasesDeg),
+      borderColor: "#93c5fd",
       order: 2,
     },
     {
       label: "Selected",
       data: [],
       showLine: false,
-      pointRadius: 3.5,
+      pointRadius: 4,
+      pointHoverRadius: 5,
       borderColor: "#111827",
       backgroundColor: "#111827",
       order: 1,
@@ -214,19 +253,19 @@ function updateN() {
     for (let j = 0; j < recon.length; j++) recon[j] += c[j];
   }
 
-  timeChart.data.datasets[1].data = Array.from(signal.t, (x, i) => ({ x, y: recon[i] }));
+  timeChart.data.datasets[1].data = xy(Array.from(signal.t), Array.from(recon));
   ampChart.data.datasets[1].data = Isel.map((i) => ({
-    x: Math.max(fft.freqs[i], 1e-9),
+    x: Math.max(fft.freqs[i], 1e-12),
     y: Math.max(fft.amplitudes[i], 1e-12),
   }));
   phaseChart.data.datasets[1].data = Isel.map((i) => ({
-    x: Math.max(fft.freqs[i], 1e-9),
+    x: Math.max(fft.freqs[i], 1e-12),
     y: phasesSel[i],
   }));
 
-  timeChart.update();
-  ampChart.update();
-  phaseChart.update();
+  timeChart.update("none");
+  ampChart.update("none");
+  phaseChart.update("none");
 }
 
 function loadSignal() {
@@ -246,15 +285,15 @@ function boot() {
       if (el === goodPhaseEl || el === continuousEl) rebuildSpectrum();
       else {
         applyAxisOptions();
-        ampChart.update();
-        phaseChart.update();
+        ampChart.update("none");
+        phaseChart.update("none");
       }
     });
   }
   xlimEl.addEventListener("change", () => {
     applyAxisOptions();
-    ampChart.update();
-    phaseChart.update();
+    ampChart.update("none");
+    phaseChart.update("none");
   });
   loadSignal();
 }
