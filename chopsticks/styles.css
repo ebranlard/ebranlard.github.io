@@ -39,18 +39,18 @@ html, body {
 .top {
   display: flex;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
   align-items: flex-end;
-  padding: 2.25rem clamp(1.25rem, 4vw, 3rem) 1rem;
+  padding: 0.85rem clamp(1rem, 3vw, 2rem) 0.45rem;
   max-width: 1280px;
   margin: 0 auto;
 }
 
 .eyebrow {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.15rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   color: var(--muted);
   font-weight: 600;
 }
@@ -59,18 +59,18 @@ html, body {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.8rem, 7vw, 4.6rem);
-  letter-spacing: -0.04em;
-  line-height: 0.95;
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
   color: var(--ink);
 }
 
 .lede {
-  margin: 0.85rem 0 0;
-  max-width: 38rem;
+  margin: 0.35rem 0 0;
+  max-width: 42rem;
   color: var(--muted);
-  line-height: 1.45;
-  font-size: 1.02rem;
+  line-height: 1.35;
+  font-size: 0.86rem;
 }
 
 .status {

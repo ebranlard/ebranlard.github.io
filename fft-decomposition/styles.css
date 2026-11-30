@@ -31,13 +31,13 @@ html, body {
 .top {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem clamp(1rem, 4vw, 2.5rem) 0.75rem;
+  padding: 0.85rem clamp(1rem, 3vw, 2rem) 0.4rem;
 }
 .eyebrow {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.15rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   color: var(--muted);
   font-weight: 600;
 }
@@ -45,14 +45,16 @@ html, body {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
   letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 .lede {
-  margin: 0.7rem 0 0;
+  margin: 0.35rem 0 0;
   color: var(--muted);
-  max-width: 40rem;
-  line-height: 1.45;
+  max-width: 42rem;
+  line-height: 1.35;
+  font-size: 0.86rem;
 }
 .layout {
   display: grid;
