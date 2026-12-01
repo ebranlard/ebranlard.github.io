@@ -1,0 +1,60 @@
+/* ==========================================================================
+   THEME  -  edit ONLY this file to change colors, fonts and sizes site-wide.
+   Everything in style.css reads these variables. No build step needed:
+   save, refresh the browser.
+   ========================================================================== */
+
+:root {
+  /* --- Colors (light scheme) --- */
+  --color-bg:          #ffffff;   /* page background */
+  --color-bg-alt:      #f3f7f9;   /* alternating section background */
+  --color-surface:     #ffffff;   /* cards */
+  --color-text:        #1b2733;   /* body text */
+  --color-text-muted:  #5b6b79;   /* secondary text, captions */
+  --color-heading:     #0c2a3f;   /* headings */
+  --color-accent:      #0b6e8a;   /* links, buttons, highlights */
+  --color-accent-dark: #084f65;   /* hover state of accent */
+  --color-accent-soft: #dff0f5;   /* tinted accent backgrounds (tags, badges) */
+  --color-border:      #dbe3e8;   /* hairlines, card borders */
+  --color-hero-from:   #0c2a3f;   /* hero gradient start */
+  --color-hero-to:     #0b6e8a;   /* hero gradient end */
+  --color-hero-text:   #ffffff;
+  --color-todo-bg:     #fff3b0;   /* "TODO" placeholders (see --todo-display) */
+  --color-todo-text:   #6b5300;
+
+  /* --- Fonts (system fonts = fastest; swap for any webfont if you like) --- */
+  --font-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* --- Sizes & shape --- */
+  --font-size-base:  17px;
+  --line-height:     1.65;
+  --content-width:   1060px;      /* max width of page content */
+  --text-width:      72ch;        /* max width of long paragraphs */
+  --radius:          12px;        /* card / image corners */
+  --shadow:          0 1px 2px rgba(12,42,63,.06), 0 6px 20px rgba(12,42,63,.07);
+  --section-padding: 4.5rem;      /* vertical space between sections */
+
+  /* --- Switches --- */
+  --todo-display: inline;         /* set to "none" to hide all TODO placeholders */
+}
+
+/* Dark scheme: follows the visitor's OS setting. Delete this block to disable. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:          #0e1820;
+    --color-bg-alt:      #14212b;
+    --color-surface:     #172733;
+    --color-text:        #dbe5ec;
+    --color-text-muted:  #92a5b3;
+    --color-heading:     #f2f7fa;
+    --color-accent:      #5cc2dd;
+    --color-accent-dark: #8fd6ea;
+    --color-accent-soft: #1c3a48;
+    --color-border:      #263946;
+    --color-hero-from:   #08141c;
+    --color-hero-to:     #0b5870;
+    --shadow:            0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
+  }
+}

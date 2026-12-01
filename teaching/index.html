@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teaching and books | Emmanuel Branlard</title>
+  <meta name="description" content="Courses, OpenFAST workshops and textbooks by Emmanuel Branlard, UMass Amherst.">
+  <meta property="og:title" content="Teaching and books | Emmanuel Branlard">
+  <meta property="og:description" content="Courses, OpenFAST workshops and textbooks by Emmanuel Branlard, UMass Amherst.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e8a'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<!-- nav:start (same block in every page: index.html, research/, teaching/, apps/, consulting/) -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Emmanuel Branlard</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research/">Research</a>
+      <a href="/teaching/" aria-current="page">Teaching &amp; Books</a>
+      <a href="/apps/">Apps &amp; Software</a>
+      <a href="/consulting/">OuiWind</a>
+      <a class="ext" href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+    </nav>
+  </div>
+</header>
+<!-- nav:end -->
+<header class="hero small"><div class="wrap">
+  <p class="eyebrow">Teaching &amp; books</p><h1>Teaching and textbooks</h1><p>Courses at UMass Amherst, hands-on workshops for the OpenFAST community, and textbooks.</p>
+</div></header>
+<section id="courses">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Courses</div><h2>Courses at UMass Amherst</h2>
+      <p><span class="todo">TODO: add Canvas/course-page links and syllabus PDFs if they can be public</span></p></div>
+    <div class="grid cols-3">
+      <div class="card">
+        <span class="tag">Undergraduate core</span>
+        <h3>MIE 344: System Dynamics</h3>
+        <p><span class="muted">Fall 2024, Fall 2025, Fall 2026</span></p>
+        <p>Students learn to write a mathematical model of a system in nonlinear or linear state-space form, obtain its time-domain response analytically or through simulations, analyze LTI systems in the Laplace domain, evaluate the frequency-domain response, and obtain time constants, eigenfrequencies and damping ratios. MATLAB and Simulink are used; Python is allowed.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Graduate</span>
+        <h3>MIE 673: Wind Turbine Design</h3>
+        <p><span class="muted">Spring 2025, Spring 2026</span></p>
+        <p>Framed around wind energy, the course covers physical principles and modeling in atmospheric sciences, structural dynamics, aerodynamics, hydrodynamics and control theory, with simplified engineering models and small computer programs (preferably Python). Hands-on homeworks, and a final project in which students design and model their own wind turbine in small groups.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Undergraduate elective</span>
+        <h3>MIE 440: Aerospace Fluid Mechanics</h3>
+        <p><span class="muted">Spring 2024</span></p>
+        <p>Incompressible and compressible flow theory applied to aerodynamic devices (airplanes, rotors, engines, non-lifting structures): potential flow, thin airfoil theory, lifting-line theory, gas dynamics and numerical methods, using analytical and programming skills (MATLAB/Python) to understand and visualize flows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="workshops">
+  <div class="wrap grid cols-2">
+    <div>
+      <div class="kicker">Workshops</div><h2>OpenFAST &amp; FAST.Farm workshops</h2>
+      <p>One-day hands-on workshops on the practical usage of OpenFAST and FAST.Farm, held as side events of the NAWEA conference (2022&ndash;2025).</p>
+      <ul class="timeline">
+        <li><span class="when">Sept 2026</span><span>OpenFAST Workshop, Portland State University</span></li>
+        <li><span class="when">Oct 2025</span><span>Practical usage of FAST.Farm, UT Dallas (30 participants)</span></li>
+        <li><span class="when">Oct 2024</span><span>Practical usage of OpenFAST, Rutgers University</span></li>
+        <li><span class="when">2022, 2023</span><span>Practical usage of OpenFAST, Delaware (2022) and Boulder (2023)</span></li>
+      </ul>
+      <p><span class="todo">TODO: workshop material links (slides, example files); CV has inconsistent dates for the 2026 workshop (Sept 2026 vs Oct 2025)</span></p>
+    </div>
+    <div>
+      <div class="kicker">Interactive demos</div><h2>Class demos in the browser</h2>
+      <div class="grid">
+        <a class="card" href="/fft-decomposition/"><h3>FFT Decomposition</h3><p>Choose signals, a component slider, log axes and x-limits; a browser port of the FFT Decomposition notebook used as a class demo.</p></a>
+        <a class="card" href="/chopsticks/"><h3>Chopsticks arm dynamics</h3><p>Simple versus multi-DOF catch-tower arms, with a flexible top-view animation and a drive-mode toggle.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="books">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Books</div><h2>Textbooks</h2></div>
+    <div class="grid">
+      <div class="card book">
+        <div class="cover">System Dynamics</div>
+        <div>
+          <h3>System Dynamics: Modeling, Analysis and Simulation with MATLAB</h3>
+          <p><span class="muted">Emmanuel Branlard &middot; 2026 &middot; ISBN 979-8255242757</span></p>
+          <p>Textbook used at UMass for MIE 344. An open version of the textbook is being prepared through an Open Education Initiative grant from UMass Libraries.</p>
+          <p><span class="todo">TODO: exact title (CV override says &lsquo;...with MATLAB&rsquo;, syllabus and old site say &lsquo;...with MATLAB and Python&rsquo;), Amazon link, and link to the open/draft version and GitHub repo; the old /books/sd/ page had no content</span></p>
+        </div>
+      </div>
+      <div class="card book">
+        <div class="cover">Wind Energy Explained</div>
+        <div>
+          <h3>Wind Energy Explained: On Land and Offshore, 3rd edition</h3>
+          <p><span class="muted">J. Manwell, E. Branlard, J. McGowan, B. Ram &middot; Wiley, 2024 &middot; ISBN 978-1-119-36747-5</span></p>
+          <p><a href="https://www.wiley.com/en-us/Wind+Energy+Explained%3A+On+Land+and+Offshore%2C+3rd+Edition-p-9781119367451">Publisher page</a></p>
+        </div>
+      </div>
+      <div class="card book">
+        <div class="cover">Wind Turbine Aerodynamics</div>
+        <div>
+          <h3>Wind Turbine Aerodynamics and Vorticity-Based Methods: Fundamentals and Recent Applications</h3>
+          <p><span class="muted">Emmanuel Branlard &middot; Springer, 2017 &middot; ISBN 978-3-319-55163-0</span></p>
+          <p><a href="https://link.springer.com/book/10.1007/978-3-319-55164-7">Publisher page</a> &middot; <a href="https://doi.org/10.1007/978-3-319-55164-7">DOI</a></p>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:1.2rem"><span class="todo">TODO: book cover images (assets/img/), one-line descriptions in Emmanuel's words, errata/companion-code links</span></p>
+  </div>
+</section>
+
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>Emmanuel Branlard</strong><br>
+      Associate Professor, Mechanical and Industrial Engineering, UMass Amherst<br>
+      <a href="mailto:ebranlard@umass.edu">ebranlard@umass.edu</a>
+    </div>
+    <ul>
+      <li><a href="https://github.com/ebranlard/">GitHub</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Personal site &amp; blog</a></li>
+      <li><a href="/consulting/">OuiWind LLC</a></li>
+      <li><span class="todo">TODO: Google Scholar / ORCID / LinkedIn links</span></li>
+    </ul>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

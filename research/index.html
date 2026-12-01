@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research and lab | Emmanuel Branlard</title>
+  <meta name="description" content="Research of Emmanuel Branlard: unsteady aerodynamics and aeroelastic stability, rotor and wake models, digital twins for offshore structures.">
+  <meta property="og:title" content="Research and lab | Emmanuel Branlard">
+  <meta property="og:description" content="Research of Emmanuel Branlard: unsteady aerodynamics and aeroelastic stability, rotor and wake models, digital twins for offshore structures.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e8a'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<!-- nav:start (same block in every page: index.html, research/, teaching/, apps/, consulting/) -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Emmanuel Branlard</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/teaching/">Teaching &amp; Books</a>
+      <a href="/apps/">Apps &amp; Software</a>
+      <a href="/consulting/">OuiWind</a>
+      <a class="ext" href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+    </nav>
+  </div>
+</header>
+<!-- nav:end -->
+<header class="hero small"><div class="wrap">
+  <p class="eyebrow">Research &amp; lab</p><h1>Fast physics-based models for wind turbines and offshore structures</h1><p>Our models are simpler than full flow simulations (CFD), so they run fast enough to be used for design and monitoring. We verify them against high-fidelity simulations and measurements, and release them as open-source software.</p>
+</div></header>
+<section id="thrusts">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Research thrusts</div><h2>Three connected thrusts</h2>
+      <p>Since joining UMass in January 2024, my group and I work on three thrusts. Figures are from our papers.</p></div>
+
+    <div class="thrust">
+      <div class="text">
+        <span class="tag">Thrust A</span>
+        <h3>Unsteady aerodynamics and aeroelastic stability of wind turbines</h3>
+        <p>Long and flexible blades can start to vibrate when the airflow and the structure feed each other: this is an aeroelastic instability. We develop simple models to predict when this happens, to improve future wind turbine design and avoid catastrophic failures due to excessive vibrations. Capturing accurate unsteady airfoil aerodynamics is crucial to study such phenomena.</p>
+        <ul>
+          <li><strong>Verified unsteady airfoil models.</strong> We compare high-fidelity flow simulations (Nalu-Wind CFD and our new tool nalulib), a lifting-surface code and OpenFAST models. E. Toccafondo (MS thesis, University of Florence) benchmarked the 7 dynamic-stall models of OpenFAST against measurements. D. Parson (PhD) studies unsteady airfoil aerodynamics for vertical axis wind turbines.</li>
+          <li><strong>Models that explain and characterize blade instabilities.</strong> A single blade section model with the equivalent properties of the full blade (a generalized cross-section with 3 degrees of freedom) is used to study how unsteady aerodynamics affect blade stability. We develop an open-source framework for stability analyses of periodic systems (Floquet theory and the multi-blade coordinate transform).</li>
+          <li>S. Syed Ul Hassan (PhD) studies how unsteady airfoil models change the stability of a rotor (frequencies and damping). J. Mora Amaro (MS) studies whether vibrations of a rotating system grow or decay when its properties vary periodically.</li>
+          <li>I lead the IEA Wind Task 47 subtask on unsteady aerodynamic simulations (since 2026).</li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure class="narrow"><img src="/assets/img/aero-section.jpg" alt="Generalized cross-section model: reducing a 3D aeroelastic problem into a 2D model for increased insights of the physics." loading="lazy"><figcaption>Generalized cross-section model: reducing a 3D aeroelastic problem into a 2D model for increased insights of the physics.</figcaption></figure>
+        <figure class=""><img src="/assets/img/cfd-airfoil.jpg" alt="CFD simulation of a moving airfoil used to tune engineering models." loading="lazy"><figcaption>CFD simulation of a moving airfoil used to tune engineering models.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="thrust flip">
+      <div class="text">
+        <span class="tag">Thrust B</span>
+        <h3>Engineering models of rotor and wake aerodynamics</h3>
+        <p>Current wind turbine design tools rely on engineering models of the flow through the rotor and of the wakes behind turbines. We improve several of these models, in particular so that they remain accurate when the rotor is misaligned with the wind (yaw, skew) and when turbines interact in a wind farm, using vortex methods and high-fidelity simulations to derive and verify them.</p>
+        <ul>
+          <li><strong>Accurate rotor loads when the rotor is misaligned with the wind.</strong> A corrected blade element momentum (BEM) formulation for skewed inflow, implemented in OpenFAST and verified against a vortex code.</li>
+          <li><strong>Turbulence that builds up through a wind farm.</strong> A wake-added turbulence model for FAST.Farm, calibrated with large-eddy simulations, that supports asymmetric wakes and the build-up of turbulence from turbine to turbine.</li>
+          <li>P. Schimpf (PhD) studies how the loading is redistributed around the rotor when a turbine is yawed. J. Hanak (PhD) works on improving the dynamic wake meandering model for cases with wind veer and shear.</li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure class=""><img src="/assets/img/bem-skew.jpg" alt="Rotor misaligned with the wind by &minus;50&deg;, 0&deg; and 50&deg;: velocities on the rotor plane for the previous OpenFAST model (BEM-old), the new model (BEM-new) and a vortex code used as reference (rows); right, induced velocity versus azimuth at 90%, 60% and 30% span. The new model follows the reference better." loading="lazy"><figcaption>Rotor misaligned with the wind by &minus;50&deg;, 0&deg; and 50&deg;: velocities on the rotor plane for the previous OpenFAST model (BEM-old), the new model (BEM-new) and a vortex code used as reference (rows); right, induced velocity versus azimuth at 90%, 60% and 30% span. The new model follows the reference better.</figcaption></figure>
+        <figure class=""><img src="/assets/img/wat-wakefield.jpg" alt="Instantaneous velocity field in the wake of one wind turbine in uniform 8 m/s inflow without (left) and with (right) the wake-added turbulence model in FAST.Farm." loading="lazy"><figcaption>Instantaneous velocity field in the wake of one wind turbine in uniform 8 m/s inflow without (left) and with (right) the wake-added turbulence model in FAST.Farm.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="thrust">
+      <div class="text">
+        <span class="tag">Thrust C</span>
+        <h3>Digital twins and uncertainty for offshore structures and wind farms</h3>
+        <p>A digital twin is a model that runs alongside a real structure and is fed by its sensors. It estimates what cannot be measured directly, such as the loads at the seabed, the sea state or the fatigue of the tower, to support the health monitoring of offshore energy systems. We build such digital twins from reduced-order physics-based models and standard sensors.</p>
+        <ul>
+          <li><strong>A monopile digital twin.</strong> From accelerometer and inclinometer measurements, we estimate the wave elevation and the forces and moments along the pile.</li>
+          <li><strong>A floating digital twin.</strong> From standard sensors, the digital twin estimates the tower loads, sea state, member-level loads and mooring tension. It was validated with measurements from the full-scale TetraSpar floating prototype.</li>
+          <li>J. Hanak (PhD) develops new models for sea-state estimation of floating offshore assets, and estimation of structural, aerodynamic and hydrodynamic states for a monopile-mounted wind turbine. We collaborate with the National Laboratory of the Rockies (NLR) to derive virtual sensors for the substructure and mooring lines.</li>
+          <li>We develop intrusive approaches that place the randomness of wind and waves inside simple equations of motion, instead of running many random simulations.</li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure class="narrow"><img src="/assets/img/monopile-dt.jpg" alt="Monopile digital twin concept: measurements from the operating asset (acceleration, inclinometer) feed a Kalman filter with a linear model of the virtual asset; the estimated states give monopile loads, fatigue and reliability analyses." loading="lazy"><figcaption>Monopile digital twin concept: measurements from the operating asset (acceleration, inclinometer) feed a Kalman filter with a linear model of the virtual asset; the estimated states give monopile loads, fatigue and reliability analyses.</figcaption></figure>
+        <figure class=""><img src="/assets/img/tetraspar-validation.jpg" alt="Floating digital twin versus measurements from the TetraSpar full-scale prototype: wind speed (top; the measurement is a nacelle anemometer, so it is expected to differ from the rotor-averaged estimate) and tower-bottom moment (bottom)." loading="lazy"><figcaption>Floating digital twin versus measurements from the TetraSpar full-scale prototype: wind speed (top; the measurement is a nacelle anemometer, so it is expected to differ from the rotor-averaged estimate) and tower-bottom moment (bottom).</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="thrust flip">
+      <div class="text">
+        <span class="tag">Earlier work</span>
+        <h3>Wake models in FAST.Farm (NREL)</h3>
+        <p>Before UMass, at NREL (2017&ndash;2024), I worked on improving the models behind the open-source codes OpenFAST and FAST.Farm: aerodynamic models (free-vortex wake OLAF, curled wake, wake-added turbulence, blockage), flexible multibody and superelement models, and linearization-based digital twins. The figure shows the time-varying curled wake model within FAST.Farm compared with large-eddy simulation results.</p>
+      </div>
+      <div class="figs">
+        <figure class=""><img src="/assets/img/curled-wake.jpg" alt="Nondimensional streamwise velocity contours at 1D, 5D and 8D downstream: LES (left), FAST.Farm curled wake model (FF Curl), stand-alone curled wake model, and FAST.Farm polar model (right). Streamlines show the cross-flow velocity components. From Branlard et al., Wind Energy, 2022." loading="lazy"><figcaption>Nondimensional streamwise velocity contours at 1D, 5D and 8D downstream: LES (left), FAST.Farm curled wake model (FF Curl), stand-alone curled wake model, and FAST.Farm polar model (right). Streamlines show the cross-flow velocity components. From Branlard et al., Wind Energy, 2022.</figcaption></figure>
+      </div>
+    </div>
+    <p class="muted"><span class="todo">TODO: confirm permission/licence to reuse each paper figure on a public site (figures were taken from the tenure-package figure folder and the paper PDFs); add more figures/projects if wanted</span></p>
+  </div>
+</section>
+
+<section class="alt" id="group">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Group</div><h2>Research group</h2>
+      <p>Current and recent graduate students supervised at UMass Amherst. <span class="todo">TODO: Emmanuel to confirm each student agrees to be listed, preferred name spelling, and add photos/links; undergraduate researchers (honors theses, REU) deliberately not listed by name</span></p></div>
+    <h3>PhD students</h3>
+    <div class="people">
+      <div class="person"><b>Peter Schimpf</b><span>Aerodynamics of wind turbines &middot; since Fall 2024</span></div>
+      <div class="person"><b>Jonah Hanak</b><span>Wind farm wakes and O&amp;M &middot; since Spring 2025</span></div>
+      <div class="person"><b>Syed Saddam Ul Hassan</b><span>Wind turbine aeroelasticity &middot; since Spring 2025</span></div>
+      <div class="person"><b>Dana Parson</b><span>Vertical axis turbine aerodynamics &middot; since Spring 2026</span></div>
+    </div>
+    <h3 style="margin-top:1.8rem">MS students</h3>
+    <div class="people">
+      <div class="person"><b>Jose Mora Amaro</b><span>Floquet and multi-blade coordinate theory for wind turbines</span></div>
+      <div class="person"><b>Jamie Lyman</b><span>Estimation of bearing loads</span></div>
+      <div class="person"><b>Tanayot Ngonsamrong</b><span>Arbitrary motions of airfoils in Nalu-Wind</span></div>
+      <div class="person"><b>Elisa Toccafondo</b><span>MS thesis: tuning of dynamic stall models (University of Florence, Chair: A. Bianchini)</span></div>
+    </div>
+    <p style="margin-top:1.8rem"><span class="todo">TODO: &ldquo;Join the group&rdquo; / prospective students text</span></p>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap grid cols-2">
+    <div>
+      <div class="kicker">Funding</div><h2>Funded projects</h2>
+      <ul>
+        <li><strong>Code Development and Application Support for OpenFAST and FAST.Farm</strong> (PI), Alliance for Sustainable Energy, LLC, 2024, 3 years.</li>
+        <li><strong>Physics-Based Digital Twin Solutions for Health Monitoring of Offshore Energy System</strong> (PI; Co-PI: J. Jonkman), Ocean Energy Safety Institute, 2025, 1 year.</li>
+        <li><strong>Academic Center for Reliability and Resilience of Offshore Wind (ARROW)</strong> (Co-PI; PI: S. Arwade), Department of Energy and Mass CEC, 2024, 3 years.</li>
+        <li><strong>Open textbook for MIE 344 Dynamic Systems</strong> (PI), Open Education Initiative, UMass Libraries, 2026.</li>
+      </ul>
+      <p class="muted"><span class="todo">TODO: decide whether to show award amounts, and whether to list the other awards from the CV</span></p>
+    </div>
+    <div>
+      <div class="kicker">Collaborations</div><h2>Partners</h2>
+      <p>We work closely with US and international colleagues at the National Laboratory of the Rockies, Sandia National Laboratories, the Technical University of Denmark (DTU), the University of Florence and IEA Wind Task 47.</p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="publications">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Publications</div><h2>Selected publications</h2>
+      <p>A selection from the CV: recent papers since joining UMass, plus the 2017 book. Students supervised at UMass are <u>underlined</u>. <span class="todo">TODO: link to the full list: Google Scholar / ORCID / CV PDF</span></p></div>
+    <ol class="pubs" reversed>
+      <li>Branlard, E., <u>Syed Ul Hassan, S.</u>, Bidadi, S., <u>Toccafondo, E.</u>, Melani, P., Papi, F., Bianchini, A., Bortolotti, P. &ldquo;Multi-fidelity verification and validation of unsteady airfoil aerodynamics models using open-source tools.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2026.</span> <a href="https://doi.org/10.1088/1742-6596/3224/4/042060">DOI</a></li>
+      <li><u>Toccafondo, E.</u>, Papi, F., Melani, P., Branlard, E., Bianchini, A. &ldquo;A critical analysis of dynamic stall implementations in OpenFAST: from model accuracy to tuning tips.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2026.</span> <a href="https://doi.org/10.1088/1742-6596/3224/4/042007">DOI</a></li>
+      <li>Branlard, E., Frontin, C., Maack, J., Laird, D. &ldquo;Using intrusive approaches as a step towards accounting for stochasticity in wind turbine design.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2024.</span> <a href="https://doi.org/10.1088/1742-6596/2767/8/082001">DOI</a></li>
+      <li>Branlard, E., Jonkman, J., Porter, J. H., Vijayakumar, G., Jonkman, B., Mayda, E. A., Dixon, K. &ldquo;A generalized wind turbine cross section as a reduced-order model to gain insights in blade aeroelastic challenges.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2024.</span> <a href="https://doi.org/10.1088/1742-6596/2767/2/022005">DOI</a></li>
+      <li>Branlard, E., Jonkman, J., Lee, B., Jonkman, B., Sigh, M., Mayda, E. A., Dixon, K. &ldquo;Improvements to the Blade Element Momentum Formulation of OpenFAST for Skewed Inflows.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2024.</span> <a href="https://doi.org/10.1088/1742-6596/2767/2/022003">DOI</a></li>
+      <li>Branlard, E., Jonkman, J., Platt, A., Thedin, R., Martinez-Tossas, L., Kretschmer, M. &ldquo;Development and Verification of an Improved Wake-Added Turbulence Model in FAST.Farm.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2024.</span> <a href="https://doi.org/10.1088/1742-6596/2767/9/092036">DOI</a></li>
+      <li>Branlard, E., Jonkman, J., Brown, C., Zhang, J. &ldquo;A digital-twin solution for floating offshore wind turbines validated using a full-scale prototype.&rdquo; <span class="venue">Wind Energy Science, 9, 2024.</span> <a href="https://doi.org/10.5194/wes-9-1-2024">DOI</a></li>
+      <li>Branlard, E. <em>Wind Turbine Aerodynamics and Vorticity-Based Methods: Fundamentals and Recent Applications.</em> Springer, 2017. <a href="https://doi.org/10.1007/978-3-319-55164-7">DOI</a></li>
+    </ol>
+    <p class="muted">Entries and DOIs are transcribed from the CV (version 2026-11-13).</p>
+  </div>
+</section>
+
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>Emmanuel Branlard</strong><br>
+      Associate Professor, Mechanical and Industrial Engineering, UMass Amherst<br>
+      <a href="mailto:ebranlard@umass.edu">ebranlard@umass.edu</a>
+    </div>
+    <ul>
+      <li><a href="https://github.com/ebranlard/">GitHub</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Personal site &amp; blog</a></li>
+      <li><a href="/consulting/">OuiWind LLC</a></li>
+      <li><span class="todo">TODO: Google Scholar / ORCID / LinkedIn links</span></li>
+    </ul>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

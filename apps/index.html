@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apps and software | Emmanuel Branlard</title>
+  <meta name="description" content="Open-source software and browser apps by Emmanuel Branlard: pyDatView, welib, viz3Danim and more.">
+  <meta property="og:title" content="Apps and software | Emmanuel Branlard">
+  <meta property="og:description" content="Open-source software and browser apps by Emmanuel Branlard: pyDatView, welib, viz3Danim and more.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e8a'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<!-- nav:start (same block in every page: index.html, research/, teaching/, apps/, consulting/) -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Emmanuel Branlard</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/research/">Research</a>
+      <a href="/teaching/">Teaching &amp; Books</a>
+      <a href="/apps/" aria-current="page">Apps &amp; Software</a>
+      <a href="/consulting/">OuiWind</a>
+      <a class="ext" href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+    </nav>
+  </div>
+</header>
+<!-- nav:end -->
+<header class="hero small"><div class="wrap">
+  <p class="eyebrow">Apps &amp; software</p><h1>Open-source software and web apps</h1><p>Tools I write and maintain for the wind energy community, plus browser apps for teaching and experiments. Everything runs from my GitHub account.</p>
+</div></header>
+<section id="software">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Software</div><h2>Open-source software</h2>
+      <p>All projects: <a href="https://github.com/ebranlard/">github.com/ebranlard</a>.</p></div>
+    <div class="grid cols-3">
+      <a class="card" href="https://github.com/ebranlard/pyDatView"><h3>pyDatView</h3><p>A crossplatform GUI to plot tabulated data from files (e.g. CSV, Excel, OpenFAST, HAWC2, Flex...), or python pandas dataframes.</p><span class="tag">Python</span></a>
+      <a class="card" href="https://github.com/ebranlard/welib"><h3>welib</h3><p>Wind energy library: python and matlab tools for wind turbine analyses.</p><span class="tag">Python</span></a>
+      <a class="card" href="https://github.com/ebranlard/weio"><h3>weio</h3><p>Library to read and write files used in the wind energy community.</p><span class="tag">Python</span></a>
+      <a class="card" href="https://github.com/ebranlard/YAMS"><h3>YAMS</h3><p>Yet Another Multibody Solver: structural dynamics tools, beam theory, FEM and more.</p></a>
+      <a class="card" href="https://github.com/ebranlard/wtDigiTwin"><h3>wtDigiTwin</h3><p>A wind turbine digital twin based on YAMS.</p></a>
+      <a class="card" href="https://github.com/ebranlard/nalulib"><h3>nalulib</h3><p>Tools for multi-fidelity verification and validation of unsteady airfoil aerodynamics with Nalu-Wind. <span class="todo">TODO: one-line description</span></p></a>
+      <a class="card" href="https://github.com/ebranlard/matlab2python"><h3>matlab2python</h3><p>Simple Matlab to Python converter.</p></a>
+      <a class="card" href="https://github.com/OpenFAST/openfast"><h3>OpenFAST</h3><p>OpenFAST turbine and wind farm simulation codes. I am a main contributor (pull requests, new features, bug fixes, documentation, forum answers).</p></a>
+      <a class="card" href="https://github.com/OpenFAST/python-toolbox"><h3>OpenFAST python-toolbox</h3><p>Collection of Python tools developed for use with OpenFAST.</p></a>
+    </div>
+    <p style="margin-top:1rem"><span class="todo">TODO: pick which repositories to feature; add install snippets or screenshots (pyDatView and welib are the most visited)</span></p>
+  </div>
+</section>
+
+<section class="alt" id="wind-apps">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Wind energy apps</div><h2>Wind energy web apps</h2>
+      <p>These run entirely in the browser.</p></div>
+    <div class="grid cols-2">
+      <div class="card app">
+        <img class="app-thumb" src="/assets/img/app-viz3danim.jpg" alt="viz3Danim screenshot placeholder" loading="lazy">
+        <div class="body">
+          <h3>viz3Danim</h3>
+          <p>Interactive visualization of 3D structures, mode shapes and animations in a web GUI. It runs client-side: no files are stored on the server and no cookies are used. A python version, pyviz3danim, is in development (beta).</p>
+          <p><a class="btn" href="/viz3Danim/index.html?load=examples/OC4_Jacket_All.sum.json">Open with an example</a> <a class="btn outline" href="https://github.com/ebranlard/viz3Danim">GitHub</a></p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>More to come</h3>
+        <p><span class="todo">TODO: Emmanuel: which other wind energy apps to feature (e.g. BEM / wake / induction-zone calculators; the wiz repository has wake and induction zone models)</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="misc-apps">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Misc apps</div><h2>Teaching demos and experiments</h2></div>
+    <div class="grid cols-2">
+      <div class="card app">
+        <img class="app-thumb" src="/assets/img/app-fft.jpg" alt="FFT Decomposition app screenshot" loading="lazy">
+        <div class="body">
+          <h3>FFT Decomposition</h3>
+          <p>Class demo: choose signals, a component slider, log axes and xlim; a browser port of the FFT Decomposition notebook.</p>
+          <p><a class="btn" href="/fft-decomposition/">Open app</a></p>
+        </div>
+      </div>
+      <div class="card app">
+        <img class="app-thumb" src="/assets/img/app-chopsticks.jpg" alt="Chopsticks app screenshot" loading="lazy">
+        <div class="body">
+          <h3>Chopsticks arm dynamics</h3>
+          <p>Simple versus multi-DOF catch-tower arms, flexible top-view animation and a drive-mode toggle.</p>
+          <p><a class="btn" href="/chopsticks/">Open app</a></p>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:2.2rem">Developer tools</h3>
+    <div class="grid cols-3">
+      <a class="card" href="https://github.com/ebranlard/vim-matlab-behave"><h3>vim-matlab-behave</h3><p>Reproduce the Matlab editor behavior (e.g. run functionality) in Vim.</p></a>
+      <a class="card" href="https://github.com/ebranlard/wmctrl-for-windows"><h3>wmctrl-for-windows</h3><p>Command line implementation of wmctrl for Windows (pseudo-equivalent).</p></a>
+      <a class="card" href="https://github.com/ebranlard/xdotool-for-windows"><h3>xdotool-for-windows</h3><p>Command line implementation of xdotool for Windows (pseudo-equivalent).</p></a>
+    </div>
+    <p style="margin-top:2rem"><a href="https://www.buymeacoffee.com/hTpOQGl"><img style="display:inline" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buy-me-a-coffee&amp;logoColor=black" alt="Buy me a coffee"></a></p>
+  </div>
+</section>
+
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>Emmanuel Branlard</strong><br>
+      Associate Professor, Mechanical and Industrial Engineering, UMass Amherst<br>
+      <a href="mailto:ebranlard@umass.edu">ebranlard@umass.edu</a>
+    </div>
+    <ul>
+      <li><a href="https://github.com/ebranlard/">GitHub</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Personal site &amp; blog</a></li>
+      <li><a href="/consulting/">OuiWind LLC</a></li>
+      <li><span class="todo">TODO: Google Scholar / ORCID / LinkedIn links</span></li>
+    </ul>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>
