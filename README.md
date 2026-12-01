@@ -24,11 +24,6 @@ change them in all five pages (and `404.html`) when you add a page.
 Open `assets/css/theme.css` and change the CSS variables at the top (`--color-accent`, `--color-hero-from`/`--color-hero-to`,
 `--font-body`, `--font-size-base`, `--content-width`, ...). A dark scheme for visitors whose OS is in dark mode is in the second block.
 
-## TODO placeholders
-
-Yellow `TODO:` badges mark content that still has to be written or confirmed. To hide them all, set `--todo-display: none;` in `theme.css`.
-To list them: `grep -rn 'class="todo"' --include=index.html .`
-
 ## Local preview
 
 ```bash

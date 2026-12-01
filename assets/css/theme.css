@@ -19,8 +19,6 @@
   --color-hero-from:   #0c2a3f;   /* hero gradient start */
   --color-hero-to:     #0b6e8a;   /* hero gradient end */
   --color-hero-text:   #ffffff;
-  --color-todo-bg:     #fff3b0;   /* "TODO" placeholders (see --todo-display) */
-  --color-todo-text:   #6b5300;
 
   /* --- Fonts (system fonts = fastest; swap for any webfont if you like) --- */
   --font-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -35,9 +33,6 @@
   --radius:          12px;        /* card / image corners */
   --shadow:          0 1px 2px rgba(12,42,63,.06), 0 6px 20px rgba(12,42,63,.07);
   --section-padding: 4.5rem;      /* vertical space between sections */
-
-  /* --- Switches --- */
-  --todo-display: inline;         /* set to "none" to hide all TODO placeholders */
 }
 
 /* Dark scheme: follows the visitor's OS setting. Delete this block to disable. */
