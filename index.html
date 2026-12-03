@@ -12,27 +12,74 @@
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<!-- nav:start (same block in every page: index.html, research/, teaching/, apps/, consulting/) -->
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">Emmanuel Branlard</a>
-    <nav class="nav" aria-label="Main">
-      <a href="/" aria-current="page">Home</a>
-      <a href="/research/">Research</a>
-      <a href="/teaching/">Teaching &amp; Books</a>
-      <a href="/apps/">Apps &amp; Software</a>
-      <a href="/consulting/">OuiWind</a>
-      <a class="ext" href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+<!-- nav:start (generated from website-unify/menu.py; same menu as the free.fr blog) -->
+<header class="site-header"><div class="wrap">
+  <div class="brand"><a class="brand-name" href="/">Emmanuel Branlard</a></div>
+  <div class="menu-bar">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/" aria-current="page">Home</a></li>
+        <li class="has-sub">
+          <a href="/research/">Research</a>
+          <ul class="sub">
+            <li><a href="/research/#topics">All research topics</a></li>
+            <li><a href="/research/#unsteady-airfoil">Unsteady airfoil aerodynamics</a></li>
+            <li><a href="/research/#stability">Aeroelastic stability</a></li>
+            <li><a href="/research/#skewed-inflow">Rotors in yawed inflow</a></li>
+            <li><a href="/research/#wakes">Wakes in wind farms</a></li>
+            <li><a href="/research/#lifting-line">Lifting-line and vortex methods</a></li>
+            <li><a href="/research/#multibody">Structural and multibody models</a></li>
+            <li><a href="/research/#digital-twins">Digital twins</a></li>
+            <li><a href="/apps/#software">Open-source software</a></li>
+            <li><a href="/research/#projects">Funded projects</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">Publication posts</a></li>
+          </ul>
+        </li>
+        <li><a href="/group/">Group</a></li>
+        <li class="has-sub">
+          <a href="/teaching/">Teaching</a>
+          <ul class="sub">
+            <li><a href="/teaching/#courses">Courses</a></li>
+            <li><a href="/apps/">Small apps</a></li>
+            <li><a href="/teaching/#books">Books</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="/consulting/">Consulting</a>
+          <ul class="sub">
+            <li><a href="/consulting/">OuiWind LLC</a></li>
+            <li><a href="/consulting/#services">Services</a></li>
+            <li><a href="/consulting/#contact">Contact</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+          <ul class="sub">
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog home</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/posts/">All posts</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/wind-energy/">#wind-energy</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/programming/">#programming</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">#publications</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/papers/">Papers and theses</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/programs/">Programs</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/music/">Music</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/sites/">Sites</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/author/contact/">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
     </nav>
   </div>
-</header>
+</div></header>
 <!-- nav:end -->
 
-<header class="hero"><div class="wrap hero-grid">
+<header class="hero home"><div class="wrap hero-grid">
   <div>
     <p class="eyebrow">Associate Professor &middot; Mechanical &amp; Industrial Engineering &middot; UMass Amherst</p>
-    <h1>Emmanuel Branlard</h1>
-    <p>Hello. I derive computer models that predict how wind turbine rotors and offshore structures move, deform, and carry loads under wind and waves, and I implement them in open-source software.</p>
+    <h1 class="sr-only">Emmanuel Branlard</h1>
+    <p>I derive computer models that predict how wind turbine rotors and offshore structures move, deform and carry loads under wind and waves, and I implement them in open-source software.</p>
     <div class="btns">
       <a class="btn" href="/research/">Research</a>
       <a class="btn ghost" href="/apps/">Software &amp; apps</a>
@@ -83,7 +130,7 @@
       <div class="kicker">About</div>
       <h2>Wind turbine aeroelasticity, from fast models to digital twins</h2>
       <p>My research develops reduced-order, physics-based models of rotors and offshore structures: unsteady aerodynamics and aeroelastic stability, engineering models of rotor and wake aerodynamics, and digital twins for offshore structures. I verify these fast models against high-fidelity simulations and measurements.</p>
-      <p>I am the main author of the open-source tools pyDatView and welib, and a main contributor to OpenFAST. I am a UMass Amherst faculty member since 2024; before that I was a Senior Researcher at the National Renewable Energy Laboratory (NREL). I am also Principal Engineer of the consulting company <a href="/consulting/">OuiWind LLC</a>.</p>
+      <p>I develop the open-source tools pyDatView and welib and contribute to OpenFAST. I am a UMass Amherst faculty member since 2024; before that I was a Senior Researcher at the National Renewable Energy Laboratory (NREL). I am also Principal Engineer of the consulting company <a href="/consulting/">OuiWind LLC</a>.</p>
     </div>
     <div class="card">
       <h3>At a glance</h3>
@@ -102,11 +149,12 @@
   <div class="wrap">
     <div class="section-head"><div class="kicker">Explore</div><h2>What you will find here</h2></div>
     <div class="grid cols-3">
-      <a class="card" href="/research/"><h3>Research &amp; lab</h3><p>Three research thrusts with figures from our papers, the research group, funded projects and selected publications.</p></a>
+      <a class="card" href="/research/"><h3>Research</h3><p>Research topics, each with a figure and two or three papers, and funded projects.</p></a>
+      <a class="card" href="/group/"><h3>Group</h3><p>Graduate students and what they work on.</p></a>
       <a class="card" href="/teaching/"><h3>Teaching</h3><p>Courses at UMass Amherst and OpenFAST / FAST.Farm workshops.</p></a>
       <a class="card" href="/teaching/#books"><h3>Books</h3><p>Wind Turbine Aerodynamics and Vorticity-Based Methods, Wind Energy Explained, and the System Dynamics textbook.</p></a>
       <a class="card" href="/apps/#software"><h3>Open-source software</h3><p>pyDatView, welib, weio, YAMS, wtDigiTwin, nalulib, matlab2python and more.</p></a>
-      <a class="card" href="/apps/#wind-apps"><h3>Apps</h3><p>Browser apps: a 3D mode-shape viewer for wind energy structures, class demos and a few experiments.</p></a>
+      <a class="card" href="/apps/#wind-apps"><h3>Small apps</h3><p>Browser apps: a 3D mode-shape viewer for wind energy structures, class demos and a few experiments.</p></a>
       <a class="card" href="/consulting/"><h3>OuiWind LLC</h3><p>Consulting company of Emmanuel Branlard.</p></a>
     </div>
   </div>
@@ -119,16 +167,14 @@
       <h2>News</h2>
       <ul class="timeline">
         <li><span class="when">Sept 2026</span><span>Organized the OpenFAST Workshop at Portland State University; podium talks at the NAWEA conference, Portland, Oregon.</span></li>
-        <li><span class="when">2026</span><span>UMass MIE Faculty of the Year Award.</span></li>
         <li><span class="when">Mar 2026</span><span>Invited seminar at the Technical University of Denmark: &ldquo;Fluid Structure Inter-Reduction: monopile digital twin and aeroelastic cross-section&rdquo;.</span></li>
-        <li><span class="when">2024</span><span>NAWEA Conference: Best Presentation Award.</span></li>
       </ul>
     </div>
     <div>
       <div class="kicker">Elsewhere</div>
-      <h2>Personal site &amp; blog</h2>
-      <p>My long-running personal site hosts my blog, tags, and assorted personal pages and notes.</p>
-      <p><a class="btn outline" href="https://emmanuel-branlard.pages-perso.free.fr/">Visit emmanuel-branlard.pages-perso.free.fr</a></p>
+      <h2>Blog</h2>
+      <p>Posts on my research, programs and other topics, with tags and search.</p>
+      <p><a class="btn outline" href="https://emmanuel-branlard.pages-perso.free.fr/">Read the blog</a></p>
     </div>
   </div>
 </section>
@@ -143,11 +189,13 @@
     </div>
     <ul>
       <li><a href="https://github.com/ebranlard/">GitHub</a></li>
-      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Personal site &amp; blog</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
       <li><a href="/consulting/">OuiWind LLC</a></li>
     </ul>
   </div>
 </footer>
+<script src="/assets/js/nav.js"></script>
 <!-- footer:end -->
 </body>
 </html>

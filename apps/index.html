@@ -12,23 +12,70 @@
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<!-- nav:start (same block in every page: index.html, research/, teaching/, apps/, consulting/) -->
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">Emmanuel Branlard</a>
-    <nav class="nav" aria-label="Main">
-      <a href="/">Home</a>
-      <a href="/research/">Research</a>
-      <a href="/teaching/">Teaching &amp; Books</a>
-      <a href="/apps/" aria-current="page">Apps &amp; Software</a>
-      <a href="/consulting/">OuiWind</a>
-      <a class="ext" href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+<!-- nav:start (generated from website-unify/menu.py; same menu as the free.fr blog) -->
+<header class="site-header"><div class="wrap">
+  <div class="brand"><a class="brand-name" href="/">Emmanuel Branlard</a></div>
+  <div class="menu-bar">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li class="has-sub">
+          <a href="/research/">Research</a>
+          <ul class="sub">
+            <li><a href="/research/#topics">All research topics</a></li>
+            <li><a href="/research/#unsteady-airfoil">Unsteady airfoil aerodynamics</a></li>
+            <li><a href="/research/#stability">Aeroelastic stability</a></li>
+            <li><a href="/research/#skewed-inflow">Rotors in yawed inflow</a></li>
+            <li><a href="/research/#wakes">Wakes in wind farms</a></li>
+            <li><a href="/research/#lifting-line">Lifting-line and vortex methods</a></li>
+            <li><a href="/research/#multibody">Structural and multibody models</a></li>
+            <li><a href="/research/#digital-twins">Digital twins</a></li>
+            <li><a href="/apps/#software">Open-source software</a></li>
+            <li><a href="/research/#projects">Funded projects</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">Publication posts</a></li>
+          </ul>
+        </li>
+        <li><a href="/group/">Group</a></li>
+        <li class="has-sub">
+          <a href="/teaching/" aria-current="page">Teaching</a>
+          <ul class="sub">
+            <li><a href="/teaching/#courses">Courses</a></li>
+            <li><a href="/apps/">Small apps</a></li>
+            <li><a href="/teaching/#books">Books</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="/consulting/">Consulting</a>
+          <ul class="sub">
+            <li><a href="/consulting/">OuiWind LLC</a></li>
+            <li><a href="/consulting/#services">Services</a></li>
+            <li><a href="/consulting/#contact">Contact</a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+          <ul class="sub">
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog home</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/posts/">All posts</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/wind-energy/">#wind-energy</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/programming/">#programming</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">#publications</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/papers/">Papers and theses</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/programs/">Programs</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/music/">Music</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/sites/">Sites</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/author/contact/">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
     </nav>
   </div>
-</header>
+</div></header>
 <!-- nav:end -->
 <header class="hero small"><div class="wrap">
-  <p class="eyebrow">Apps &amp; software</p><h1>Open-source software and web apps</h1><p>Tools I write and maintain for the wind energy community, plus browser apps for teaching and experiments. Everything runs from my GitHub account.</p>
+  <p class="eyebrow">Small apps &amp; software</p><h1>Open-source software and small apps</h1><p>Tools I write and maintain for the wind energy community, plus browser apps for teaching and experiments. Everything runs from my GitHub account.</p>
 </div></header>
 <section id="software">
   <div class="wrap">
@@ -42,7 +89,7 @@
       <a class="card" href="https://github.com/ebranlard/wtDigiTwin"><h3>wtDigiTwin</h3><p>A wind turbine digital twin based on YAMS.</p></a>
       <a class="card" href="https://github.com/ebranlard/nalulib"><h3>nalulib</h3><p>Tools for multi-fidelity verification and validation of unsteady airfoil aerodynamics with Nalu-Wind.</p></a>
       <a class="card" href="https://github.com/ebranlard/matlab2python"><h3>matlab2python</h3><p>Simple Matlab to Python converter.</p></a>
-      <a class="card" href="https://github.com/OpenFAST/openfast"><h3>OpenFAST</h3><p>OpenFAST turbine and wind farm simulation codes. I am a main contributor (pull requests, new features, bug fixes, documentation, forum answers).</p></a>
+      <a class="card" href="https://github.com/OpenFAST/openfast"><h3>OpenFAST</h3><p>OpenFAST turbine and wind farm simulation codes. I contribute pull requests, new features, bug fixes, documentation and forum answers.</p></a>
       <a class="card" href="https://github.com/OpenFAST/python-toolbox"><h3>OpenFAST python-toolbox</h3><p>Collection of Python tools developed for use with OpenFAST.</p></a>
     </div>
   </div>
@@ -106,11 +153,13 @@
     </div>
     <ul>
       <li><a href="https://github.com/ebranlard/">GitHub</a></li>
-      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Personal site &amp; blog</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
       <li><a href="/consulting/">OuiWind LLC</a></li>
     </ul>
   </div>
 </footer>
+<script src="/assets/js/nav.js"></script>
 <!-- footer:end -->
 </body>
 </html>

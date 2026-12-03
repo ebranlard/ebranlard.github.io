@@ -39,25 +39,4 @@
   --section-padding: 4.5rem;      /* vertical space between sections */
 }
 
-/* Dark scheme: follows the visitor's OS setting. Delete this block to disable. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg:          #0e1820;
-    --color-bg-alt:      #14212b;
-    --color-surface:     #172733;
-    --color-text:        #dbe5ec;
-    --color-text-muted:  #92a5b3;
-    --color-heading:     #f2f7fa;
-    --color-accent:      #5cc2dd;
-    --color-accent-dark: #8fd6ea;
-    --color-accent-soft: #1c3a48;
-    --color-border:      #263946;
-    --color-hero-from:   #08141c;
-    --color-hero-to:     #0b5870;
-    --color-warm:        #ffd15a;
-    --color-coral:       #ff9678;
-    --color-warm-soft:   #3d3418;
-    --color-warm-text:   #ffd9a0;
-    --shadow:            0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
-  }
-}
+/* Dark scheme removed 2026-12-03 so github.io and the free.fr blog look the same. */
