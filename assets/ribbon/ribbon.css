@@ -1,0 +1,76 @@
+/* ribbon.css: top bar and footer. Shared file, byte-identical on ebranlard.github.io (/assets/ribbon/ribbon.css)
+   and the free.fr blog (/_includes/ribbon/ribbon.css). Same markup, same fonts, same sizes in px on both sites,
+   so the menu items sit at the same place. Only colors differ, through ONE switch on <body>:
+   data-site="work" (teal) or data-site="personal" (coral). */
+:root { --rb-site: #0b6e8a; --rb-site-dark: #084f65; --rb-site-soft: #dff0f5; }
+body[data-site="personal"] { --rb-site: #e0613f; --rb-site-dark: #b2472a; --rb-site-soft: #fde6df; }
+.eb-rb, .eb-rb * { box-sizing: border-box; }
+.eb-rb { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 20px;
+  letter-spacing: normal; text-align: left; font-weight: 400; }
+.eb-rb .rb-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.eb-rb ul, .eb-rb li { margin: 0; padding: 0; list-style: none; }
+.eb-rb.eb-rb a, .eb-rb.eb-rb a:hover, .eb-rb.eb-rb a:focus { text-decoration: none; font-weight: 400; } /* doubled class: beats the blog's body:not(.eb-nobanner) a:hover */
+/* ---- top bar ---- */
+.eb-rb.rb-header { position: sticky; top: 0; z-index: 50; width: 100%; background: rgba(255,255,255,.95);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 3px solid var(--rb-site); margin: 0; }
+.eb-rb.rb-header .rb-wrap { display: flex; align-items: center; gap: 16px; height: 56px; }
+.eb-rb .rb-brand { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; width: 210px; color: #0c2a3f; }
+.eb-rb .rb-brand:hover .rb-name, .eb-rb .rb-brand:focus .rb-name { color: var(--rb-site); }
+.eb-rb .rb-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px;
+  background: var(--rb-site); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .02em; line-height: 1; }
+.eb-rb .rb-name { font-size: 16px; font-weight: 700; color: #0c2a3f; white-space: nowrap; }
+.eb-rb .rb-nav { flex: 1 1 auto; min-width: 0; }
+.eb-rb .rb-menu { display: flex; align-items: center; gap: 2px; }
+.eb-rb .rb-item { position: relative; }
+.eb-rb .rb-item.rb-blog { margin-left: auto; }
+.eb-rb .rb-nav a.rb-link { display: block; padding: 6px 10px; border-radius: 999px; color: #1b2733; white-space: nowrap; background: transparent; }
+.eb-rb .rb-has-sub > a.rb-link::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 7px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); opacity: .6; }
+.eb-rb .rb-nav a.rb-link[aria-current="page"] { background: var(--rb-site-soft); color: var(--rb-site-dark); }
+.eb-rb .rb-item:hover > a.rb-link, .eb-rb .rb-item:focus-within > a.rb-link,
+.eb-rb .rb-nav a.rb-link:hover, .eb-rb .rb-nav a.rb-link:focus { background: #fff3c4; color: #8a4e12; }
+.eb-rb .rb-sub { display: none; position: absolute; left: 0; top: 100%; z-index: 60; min-width: 230px; margin-top: 8px; padding: 6px;
+  background: #fff; border: 1px solid #dbe3e8; border-radius: 14px; box-shadow: 0 1px 2px rgba(12,42,63,.06), 0 6px 20px rgba(12,42,63,.1); }
+.eb-rb .rb-blog .rb-sub { left: auto; right: 0; }
+.eb-rb .rb-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.eb-rb .rb-item:hover > .rb-sub, .eb-rb .rb-item:focus-within > .rb-sub { display: block; }
+.eb-rb .rb-nav .rb-sub a { display: block; padding: 6px 12px; border-radius: 9px; color: #1b2733; font-size: 14.5px; white-space: nowrap; }
+.eb-rb .rb-nav .rb-sub a:hover, .eb-rb .rb-nav .rb-sub a:focus { background: #fff3c4; color: #8a4e12; }
+/* Work | Personal switch: fixed width, same on both sites; only the highlighted side changes */
+.eb-rb .rb-switch { flex: 0 0 auto; display: flex; width: 156px; height: 30px; padding: 2px; border: 1px solid #dbe3e8; border-radius: 999px; background: #f3f7f9; }
+.eb-rb .rb-switch a.rb-sw { flex: 1 1 50%; display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  font-size: 13px; line-height: 1; color: #5b6b79; }
+.eb-rb .rb-switch a.rb-sw:hover, .eb-rb .rb-switch a.rb-sw:focus { color: #0c2a3f; background: #fff; }
+body[data-site="work"] .eb-rb .rb-switch a.rb-sw-work,
+body[data-site="personal"] .eb-rb .rb-switch a.rb-sw-personal { background: var(--rb-site); color: #fff; font-weight: 600; }
+.eb-rb .rb-toggle { display: none; margin-left: auto; padding: 5px 14px; height: 30px; border: 1px solid #dbe3e8; border-radius: 999px; background: #fff;
+  color: #0c2a3f; font: 600 14px/18px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; cursor: pointer; }
+@media (max-width: 1150px) {
+  .eb-rb.rb-header .rb-wrap { position: relative; }
+  .eb-rb .rb-toggle { display: block; }
+  .eb-rb .rb-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; margin-top: 3px; padding: 6px 20px 12px; background: #fff;
+    border-bottom: 1px solid #dbe3e8; box-shadow: 0 6px 20px rgba(12,42,63,.1); max-height: 80vh; overflow-y: auto; }
+  .eb-rb .rb-nav.is-open { display: block; }
+  .eb-rb .rb-menu { flex-direction: column; align-items: stretch; gap: 0; }
+  .eb-rb .rb-item.rb-blog { margin-left: 0; }
+  .eb-rb .rb-nav a.rb-link { border-radius: 9px; padding: 8px 10px; }
+  .eb-rb .rb-sub, .eb-rb .rb-item:hover > .rb-sub, .eb-rb .rb-item:focus-within > .rb-sub { display: block; position: static; min-width: 0; margin: 0 0 4px 14px;
+    padding: 0; border: 0; border-left: 2px solid #dbe3e8; border-radius: 0; box-shadow: none; background: transparent; }
+  .eb-rb .rb-sub::before { display: none; }
+}
+@media (max-width: 520px) {
+  .eb-rb .rb-brand { width: auto; }
+  .eb-rb .rb-name { font-size: 15px; }
+  .eb-rb .rb-switch { width: 132px; }
+  .eb-rb.rb-header .rb-wrap { gap: 10px; padding: 0 12px; }
+}
+@media (max-width: 400px) { .eb-rb .rb-name { display: none; } }
+/* ---- footer ---- */
+.eb-rb.rb-footer { margin: 0; padding: 40px 0; background: #0c2a3f; color: #cfe0e8; font-size: 14.5px; line-height: 22px; border-top: 3px solid var(--rb-site); }
+.eb-rb.rb-footer .rb-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+.eb-rb.rb-footer strong { color: #fff; font-weight: 700; }
+.eb-rb.rb-footer a, .eb-rb.rb-footer a:visited { color: #fff; }
+.eb-rb.rb-footer a:hover, .eb-rb.rb-footer a:focus { color: #f5c518; }
+.eb-rb .rb-foot-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+@media print { .eb-rb { display: none; } }
+@media (prefers-reduced-motion: reduce) { .eb-rb * { transition: none; } }

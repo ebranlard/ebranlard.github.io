@@ -10,72 +10,71 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e8a'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EEB%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/css/theme.css">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/ribbon/ribbon.css">
 </head>
-<body>
-<!-- nav:start (generated from website-unify/menu.py; same menu as the free.fr blog) -->
-<header class="site-header"><div class="wrap">
-  <div class="brand"><a class="brand-name" href="/">Emmanuel Branlard</a></div>
-  <div class="menu-bar">
-    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li class="has-sub">
-          <a href="/research/">Research</a>
-          <ul class="sub">
-            <li><a href="/research/#topics">All research topics</a></li>
-            <li><a href="/research/#unsteady-airfoil">Unsteady airfoil aerodynamics</a></li>
-            <li><a href="/research/#stability">Aeroelastic stability</a></li>
-            <li><a href="/research/#skewed-inflow">Rotors in yawed inflow</a></li>
-            <li><a href="/research/#wakes">Wakes in wind farms</a></li>
-            <li><a href="/research/#lifting-line">Lifting-line and vortex methods</a></li>
-            <li><a href="/research/#multibody">Structural and multibody models</a></li>
-            <li><a href="/research/#digital-twins">Digital twins</a></li>
-            <li><a href="/apps/#software">Open-source software</a></li>
-            <li><a href="/research/#projects">Funded projects</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">Publication posts</a></li>
+<body data-site="work">
+<!-- ribbon:start. Shared file, identical on ebranlard.github.io (/assets/ribbon/) and the free.fr blog (/_includes/ribbon/). Edit both copies together. -->
+<header class="eb-rb rb-header" id="rb-top">
+  <div class="rb-wrap">
+    <a class="rb-brand" href="https://ebranlard.github.io/"><span class="rb-badge" aria-hidden="true">EB</span><span class="rb-name">Emmanuel Branlard</span></a>
+    <button type="button" class="rb-toggle" id="rb-toggle" aria-expanded="false" aria-controls="rb-nav">Menu</button>
+    <nav class="rb-nav" id="rb-nav" aria-label="Main">
+      <ul class="rb-menu">
+        <li class="rb-item"><a class="rb-link" href="https://ebranlard.github.io/">Home</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/research/">Research</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/research/">Research topics</a></li>
+            <li><a href="https://ebranlard.github.io/group/">Group</a></li>
+            <li><a href="https://ebranlard.github.io/publications/">Publications</a></li>
           </ul>
         </li>
-        <li><a href="/group/" aria-current="page">Group</a></li>
-        <li class="has-sub">
-          <a href="/teaching/">Teaching</a>
-          <ul class="sub">
-            <li><a href="/teaching/#courses">Courses</a></li>
-            <li><a href="/apps/">Small apps</a></li>
-            <li><a href="/teaching/#books">Books</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/tools/">Tools</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/tools/#wind-energy">Wind energy</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#cfd-vortex">CFD and vortex methods</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#dynamics">Dynamics, estimation and control</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#data-viz">Data and visualization</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#web-apps">Web apps and teaching demos</a></li>
           </ul>
         </li>
-        <li class="has-sub">
-          <a href="/consulting/">Consulting</a>
-          <ul class="sub">
-            <li><a href="/consulting/">OuiWind LLC</a></li>
-            <li><a href="/consulting/#services">Services</a></li>
-            <li><a href="/consulting/#contact">Contact</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/teaching/">Teaching</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/teaching/#courses">Courses</a></li>
+            <li><a href="https://ebranlard.github.io/apps/">Small apps</a></li>
+            <li><a href="https://ebranlard.github.io/teaching/#books">Books</a></li>
           </ul>
         </li>
-        <li class="has-sub">
-          <a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
-          <ul class="sub">
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/consulting/">Consulting</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/consulting/">OuiWind LLC</a></li>
+            <li><a href="https://ebranlard.github.io/consulting/#services">Services</a></li>
+            <li><a href="https://ebranlard.github.io/consulting/#contact">Contact</a></li>
+          </ul>
+        </li>
+        <li class="rb-item"><a class="rb-link" href="https://ebranlard.github.io/contact/">Contact</a></li>
+        <li class="rb-item"><a class="rb-link" href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
+        <li class="rb-item rb-has-sub rb-blog" data-rb-host="emmanuel-branlard.pages-perso.free.fr"><a class="rb-link" href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+          <ul class="rb-sub">
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog home</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/posts/">All posts</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/wind-energy/">#wind-energy</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/programming/">#programming</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/wind-energy">#wind-energy</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/programming">#programming</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/software">#software</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">#publications</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/papers/">Papers and theses</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/programs/">Programs</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/music/">Music</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/sites/">Sites</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/author/contact/">Contact</a></li>
           </ul>
         </li>
       </ul>
     </nav>
+    <div class="rb-switch" role="group" aria-label="Choose site">
+      <a class="rb-sw rb-sw-work" href="https://ebranlard.github.io/">Work</a><a class="rb-sw rb-sw-personal" href="https://emmanuel-branlard.pages-perso.free.fr/">Personal</a>
+    </div>
   </div>
-</div></header>
-<!-- nav:end -->
+</header>
+<!-- ribbon:end -->
 <header class="hero small"><div class="wrap">
-  <p class="eyebrow">Group</p><h1>Students</h1><p>Graduate students supervised at UMass Amherst, Mechanical and Industrial Engineering.</p>
+  <p class="eyebrow">Group</p><h1>Students</h1><p>Students supervised at UMass Amherst, Mechanical and Industrial Engineering, and earlier at NREL and DTU.</p>
 </div></header>
 <section>
   <div class="wrap">
@@ -89,30 +88,73 @@
     <h2>MS students</h2>
     <div class="grid cols-2" style="margin-bottom:2.2rem">
       <div class="card"><h3>Jose Mora Amaro</h3><p class="muted">MS, since Spring 2025</p><p>Floquet theory and the multi-blade coordinate transformation for wind turbine stability analysis, with an open-source Floquet analysis framework.</p></div>
-      <div class="card"><h3>Jamie Lyman</h3><p class="muted">MS, research assistant, Spring and Summer 2026</p><p>Estimation of bearing loads.</p></div>
-      <div class="card"><h3>Tanayot Ngonsamrong</h3><p class="muted">MS, independent study Fall 2024, research assistant Spring 2025</p><p>Simulation of a 2D airfoil in OpenFOAM, then arbitrary motions of airfoils in Nalu-Wind.</p></div>
-      <div class="card"><h3>Elisa Toccafondo</h3><p class="muted">MS thesis, University of Florence, 2025 (chair: A. Bianchini)</p><p>Tuning of the dynamic stall models of OpenFAST, benchmarked against experimental data.</p></div>
     </div>
+    <h2>Undergraduate students</h2>
+    <ul class="former">
+      <li><b>Boyd Pugh</b>, <span class="muted">Honors thesis, Fall 2026</span>. Designing unstable blades.</li>
+      <li><b>Abigail Memendez</b>, <span class="muted">Honors thesis, Fall 2026</span>. Modeling vortex-induced vibrations.</li>
+    </ul>
+  </div>
+</section>
+<section class="alt" id="former">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Former students</div><h2>Former students and mentees</h2></div>
+    <h3>Graduate students at UMass</h3>
+    <ul class="former">
+      <li><b>Jamie Lyman</b>, <span class="muted">MS research assistant, Spring and Summer 2026</span>. Estimation of bearing loads.</li>
+      <li><b>Tanayot Ngonsamrong</b>, <span class="muted">MS independent study, Fall 2024; research assistant, Spring 2025</span>. Simulating a 2D airfoil in OpenFOAM; arbitrary motions of airfoils in Nalu-Wind.</li>
+      <li><b>Elisa Toccafondo</b>, <span class="muted">MS thesis, Spring 2025, University of Florence (chair: A. Bianchini)</span>. Tuning of dynamic stall models.</li>
+      <li><b>Leo Narbonne</b>, <span class="muted">MS independent study, Fall 2024</span>. Reduced-order aeroelastic modeling.</li>
+    </ul>
+    <h3>Co-supervision and mentoring</h3>
+    <ul class="former">
+      <li><b>Mayank Chetan</b>, <span class="muted">postdoc mentoring, 2022, NREL</span>. Aeroelastic stability of wind turbines.</li>
+      <li><b>Cheng Liu</b>, <span class="muted">PhD co-supervision, 2021, UMass</span>. Vortex particle methods for wind energy.</li>
+      <li><b>Nasim Partovi</b>, <span class="muted">PhD co-supervision, 2021, Tufts University</span>. Digital twinning and inverse modeling approaches for wind energy.</li>
+    </ul>
+    <h3>Undergraduate students at UMass</h3>
+    <ul class="former">
+      <li><b>Amal Nadaf</b>, <span class="muted">research project, Summer 2026</span>. CFD of a pitching airfoil.</li>
+      <li><b>Dinor Nallbani</b>, <span class="muted">Honors thesis, Fall 2025 to Spring 2026</span>. Change of tower mode frequency due to blade flexibility.</li>
+      <li><b>Liyan Zhang</b>, <span class="muted">research project, Fall 2025; independent study, Spring 2026</span>. Wind turbine control optimizations.</li>
+      <li><b>Trinity Carl</b>, <span class="muted">independent study, Fall 2025</span>. Vortex-induced vibrations and piezoelectric electricity generation.</li>
+      <li><b>Michael Fobid</b>, <span class="muted">research projects, Winter and Fall 2025</span>. Simulink controllers for wind turbines; model predictive control of wind turbines.</li>
+      <li><b>Oliver Rose</b>, <span class="muted">research project, Spring 2025</span>. Implementing a source panel method.</li>
+      <li><b>Christian Fuehr</b>, <span class="muted">independent study and research projects, Summer 2024 to Spring 2025</span>. Influence of pressure forces on the streamtube; a finite-difference Poisson solver; beam theory with a shape-function approach.</li>
+      <li><b>Hellen Meng</b>, <span class="muted">research project, Fall 2024 (Smith College)</span>. Finite-difference model of FAST.Farm.</li>
+      <li><b>Brandon Lin</b>, <span class="muted">REU, Summer 2024</span>. Modeling a wind turbine in yaw.</li>
+    </ul>
+    <h3>Earlier, at NREL and DTU</h3>
+    <ul class="former">
+      <li><b>Natalia Nieto-Wire</b>, <span class="muted">SULI internship, 2022, NREL</span>. Aeroelastic response of turbines with increasingly flexible blades under turbulent wind.</li>
+      <li><b>Sarah LaVallie</b>, <span class="muted">GEM program, 2021, NREL (co-supervision)</span>. Influence of the power coefficient on fatigue loads.</li>
+      <li><b>Kelly Clevenson</b>, <span class="muted">SULI internships, 2020 and 2021, NREL</span>. Augmented Kalman filter to estimate monopile and tower loads; linearization of an aeroelastic model of an airfoil section.</li>
+      <li><b>Benjamin Anderson</b>, <span class="muted">research project, 2020, NREL</span>. Nacelle blockage effect for a downwind turbine.</li>
+      <li><b>Dylan Giardina</b>, <span class="muted">SULI internship, 2019, NREL</span>. Turbine load estimation using Kalman filtering.</li>
+      <li><b>Philippe Mercier</b>, <span class="muted">MS thesis, 2014, DTU</span>. Tree-code algorithm for large-scale vortex method simulations.</li>
+    </ul>
   </div>
 </section>
 
-<!-- footer:start -->
-<footer class="site-footer">
-  <div class="wrap">
-    <div>
+<!-- ribbon-footer:start. Shared file, identical on both sites. -->
+<footer class="eb-rb rb-footer">
+  <div class="rb-wrap">
+    <div class="rb-foot-id">
       <strong>Emmanuel Branlard</strong><br>
       Associate Professor, Mechanical and Industrial Engineering, UMass Amherst<br>
       <a href="mailto:ebranlard@umass.edu">ebranlard@umass.edu</a>
     </div>
-    <ul>
+    <ul class="rb-foot-links">
+      <li><a href="https://ebranlard.github.io/contact/">Contact</a></li>
       <li><a href="https://github.com/ebranlard/">GitHub</a></li>
-      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a></li>
+      <li><a href="https://scholar.google.com/citations?user=CckjLksAAAAJ">Google Scholar</a></li>
       <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
-      <li><a href="/consulting/">OuiWind LLC</a></li>
+      <li><a href="https://ebranlard.github.io/consulting/">OuiWind LLC</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a></li>
     </ul>
   </div>
 </footer>
-<script src="/assets/js/nav.js"></script>
-<!-- footer:end -->
+<!-- ribbon-footer:end -->
+<script src="/assets/ribbon/nav.js"></script>
 </body>
 </html>

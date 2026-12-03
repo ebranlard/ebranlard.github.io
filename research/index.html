@@ -10,78 +10,76 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e8a'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EEB%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/css/theme.css">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/ribbon/ribbon.css">
 </head>
-<body>
-<!-- nav:start (generated from website-unify/menu.py; same menu as the free.fr blog) -->
-<header class="site-header"><div class="wrap">
-  <div class="brand"><a class="brand-name" href="/">Emmanuel Branlard</a></div>
-  <div class="menu-bar">
-    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li class="has-sub">
-          <a href="/research/" aria-current="page">Research</a>
-          <ul class="sub">
-            <li><a href="/research/#topics">All research topics</a></li>
-            <li><a href="/research/#unsteady-airfoil">Unsteady airfoil aerodynamics</a></li>
-            <li><a href="/research/#stability">Aeroelastic stability</a></li>
-            <li><a href="/research/#skewed-inflow">Rotors in yawed inflow</a></li>
-            <li><a href="/research/#wakes">Wakes in wind farms</a></li>
-            <li><a href="/research/#lifting-line">Lifting-line and vortex methods</a></li>
-            <li><a href="/research/#multibody">Structural and multibody models</a></li>
-            <li><a href="/research/#digital-twins">Digital twins</a></li>
-            <li><a href="/apps/#software">Open-source software</a></li>
-            <li><a href="/research/#projects">Funded projects</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">Publication posts</a></li>
+<body data-site="work">
+<!-- ribbon:start. Shared file, identical on ebranlard.github.io (/assets/ribbon/) and the free.fr blog (/_includes/ribbon/). Edit both copies together. -->
+<header class="eb-rb rb-header" id="rb-top">
+  <div class="rb-wrap">
+    <a class="rb-brand" href="https://ebranlard.github.io/"><span class="rb-badge" aria-hidden="true">EB</span><span class="rb-name">Emmanuel Branlard</span></a>
+    <button type="button" class="rb-toggle" id="rb-toggle" aria-expanded="false" aria-controls="rb-nav">Menu</button>
+    <nav class="rb-nav" id="rb-nav" aria-label="Main">
+      <ul class="rb-menu">
+        <li class="rb-item"><a class="rb-link" href="https://ebranlard.github.io/">Home</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/research/">Research</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/research/">Research topics</a></li>
+            <li><a href="https://ebranlard.github.io/group/">Group</a></li>
+            <li><a href="https://ebranlard.github.io/publications/">Publications</a></li>
           </ul>
         </li>
-        <li><a href="/group/">Group</a></li>
-        <li class="has-sub">
-          <a href="/teaching/">Teaching</a>
-          <ul class="sub">
-            <li><a href="/teaching/#courses">Courses</a></li>
-            <li><a href="/apps/">Small apps</a></li>
-            <li><a href="/teaching/#books">Books</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/tools/">Tools</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/tools/#wind-energy">Wind energy</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#cfd-vortex">CFD and vortex methods</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#dynamics">Dynamics, estimation and control</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#data-viz">Data and visualization</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#web-apps">Web apps and teaching demos</a></li>
           </ul>
         </li>
-        <li class="has-sub">
-          <a href="/consulting/">Consulting</a>
-          <ul class="sub">
-            <li><a href="/consulting/">OuiWind LLC</a></li>
-            <li><a href="/consulting/#services">Services</a></li>
-            <li><a href="/consulting/#contact">Contact</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/teaching/">Teaching</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/teaching/#courses">Courses</a></li>
+            <li><a href="https://ebranlard.github.io/apps/">Small apps</a></li>
+            <li><a href="https://ebranlard.github.io/teaching/#books">Books</a></li>
           </ul>
         </li>
-        <li class="has-sub">
-          <a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
-          <ul class="sub">
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/consulting/">Consulting</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/consulting/">OuiWind LLC</a></li>
+            <li><a href="https://ebranlard.github.io/consulting/#services">Services</a></li>
+            <li><a href="https://ebranlard.github.io/consulting/#contact">Contact</a></li>
+          </ul>
+        </li>
+        <li class="rb-item"><a class="rb-link" href="https://ebranlard.github.io/contact/">Contact</a></li>
+        <li class="rb-item"><a class="rb-link" href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
+        <li class="rb-item rb-has-sub rb-blog" data-rb-host="emmanuel-branlard.pages-perso.free.fr"><a class="rb-link" href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+          <ul class="rb-sub">
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog home</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/posts/">All posts</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/wind-energy/">#wind-energy</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/programming/">#programming</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/wind-energy">#wind-energy</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/programming">#programming</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/software">#software</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">#publications</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/papers/">Papers and theses</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/programs/">Programs</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/music/">Music</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/sites/">Sites</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/author/contact/">Contact</a></li>
           </ul>
         </li>
       </ul>
     </nav>
+    <div class="rb-switch" role="group" aria-label="Choose site">
+      <a class="rb-sw rb-sw-work" href="https://ebranlard.github.io/">Work</a><a class="rb-sw rb-sw-personal" href="https://emmanuel-branlard.pages-perso.free.fr/">Personal</a>
+    </div>
   </div>
-</div></header>
-<!-- nav:end -->
+</header>
+<!-- ribbon:end -->
 <header class="hero small"><div class="wrap">
   <p class="eyebrow">Research</p><h1>Physics-based models for wind turbines and offshore structures</h1><p>We develop models that are simpler than full flow simulations (CFD), so that they run fast enough to be used for design and monitoring. We verify them against higher-fidelity simulations and measurements, and release them as open-source software.</p>
 </div></header>
 <section id="topics">
   <div class="wrap">
     <div class="section-head"><div class="kicker">Research topics</div><h2>Topics</h2>
-      <p>Each topic lists two or three of our papers. Figures are from these papers. Students supervised at UMass are <u>underlined</u>.</p>
-      <div class="topic-index"><a href="#unsteady-airfoil">Unsteady airfoil aerodynamics</a><a href="#stability">Aeroelastic stability</a><a href="#skewed-inflow">Rotors in yawed inflow</a><a href="#wakes">Wakes in wind farms</a><a href="#lifting-line">Lifting-line and vortex methods</a><a href="#multibody">Structural and multibody models</a><a href="#digital-twins">Digital twins</a></div></div>
+      <div class="topic-index"><a href="#unsteady-airfoil">Unsteady airfoil aerodynamics</a><a href="#stability">Aeroelastic stability</a><a href="#skewed-inflow">Rotors in yawed inflow</a><a href="#wakes">Wakes in wind farms</a><a href="#lifting-line">Lifting-line and vortex methods</a><a href="#multibody">Structural and multibody models</a><a href="#digital-twins">Digital twins</a><a href="#vortex-cylinder">Vortex cylinder models and blockage</a><a href="#tip-loss">Tip-loss corrections</a><a href="#vortex-particles">Vortex particle methods and turbulence</a><a href="#stochastic">Stochastic methods for wind turbine loads</a><a href="#validation">Model validation and code comparisons</a><a href="#misc">Other topics</a></div></div>
 
     <div class="topic" id="unsteady-airfoil">
       <div class="text">
@@ -144,10 +142,10 @@
       <div class="text">
         <h3>Lifting-line and vortex methods</h3>
         <p>We extended the AeroDyn module of OpenFAST to support arbitrary collections of wings, rotors and towers with arbitrary motions, for concepts such as multi-rotors, kites and vertical axis wind turbines. Some of the wind turbine simulations are compared with field measurements.</p>
-        <p>An analytical vortex model based on a cylindrical wake is used to assess the blockage effect of wind turbines and wind farms.</p>
+        <p>A free vortex wake method was added to OpenFAST to model the aerodynamics of highly flexible turbines and of floating turbines with large rotor motion.</p>
         <ul class="papers">
           <li>Branlard, E., Brownstein, I., Strom, B., Jonkman, J., Dana, S., Baring-Gould, E. &ldquo;A multipurpose lifting-line flow solver for arbitrary wind energy concepts.&rdquo; <span class="venue">Wind Energy Science, 7, 2022.</span> <a href="https://doi.org/10.5194/wes-7-455-2022">DOI</a></li>
-          <li>Branlard, E., Meyer Forsting, A. &ldquo;Assessing the blockage effect of wind turbines and wind farms using an analytical vortex model.&rdquo; <span class="venue">Wind Energy, 2020.</span> <a href="https://doi.org/10.1002/we.2546">DOI</a></li>
+          <li>Shaler, K., Branlard, E., Platt, A., Jonkman, J. &ldquo;Preliminary introduction of a free vortex wake method into OpenFAST.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2019.</span> <a href="https://doi.org/10.1088/1742-6596/1452/1/012064">DOI</a></li>
           <li>Branlard, E. <em>Wind Turbine Aerodynamics and Vorticity-Based Methods: Fundamentals and Recent Applications.</em> <span class="venue">Springer, 2017.</span> <a href="https://doi.org/10.1007/978-3-319-55164-7">DOI</a></li>
         </ul>
       </div>
@@ -184,52 +182,127 @@
         <figure class="narrow"><img src="/assets/img/monopile-dt.jpg" alt="Monopile digital twin: measurements from the operating asset (acceleration, inclinometer) feed a Kalman filter with a linear model of the structure; the estimated states give the monopile loads." loading="lazy"><figcaption>Monopile digital twin: measurements from the operating asset (acceleration, inclinometer) feed a Kalman filter with a linear model of the structure; the estimated states give the monopile loads.</figcaption></figure>
       </div>
     </div>
+    <div class="topic flip" id="vortex-cylinder">
+      <div class="text">
+        <h3>Vortex cylinder models and blockage</h3>
+        <p>The vortex system introduced by Joukowski in 1912, made of a bound vortex disk, a root vortex and a vortex cylinder, represents a rotor with an infinite number of blades and a finite tip-speed ratio. We derived the velocity components of each vortex element analytically in the entire domain. A superposition of concentric cylinders models rotors with a radially varying circulation; it contains a term, linked to the pressure drop due to the wake rotation, that the standard blade element momentum (BEM) algorithm does not include.</p>
+        <p>The cylindrical wake model is also used to assess the blockage effect of wind turbines and wind farms, with variants for a finite wake length, a finite tip-speed ratio and the proximity of the ground, and with a method to couple it to engineering wake models such as those of FLORIS.</p>
+        <ul class="papers">
+          <li>Branlard, E., Gaunaa, M. &ldquo;Cylindrical vortex wake model: right cylinder.&rdquo; <span class="venue">Wind Energy, 2014.</span> <a href="https://doi.org/10.1002/we.1800">DOI</a></li>
+          <li>Branlard, E., Gaunaa, M. &ldquo;Superposition of vortex cylinders for steady and unsteady simulation of rotors of finite tip-speed ratio.&rdquo; <span class="venue">Wind Energy, 2015.</span> <a href="https://doi.org/10.1002/we.1899">DOI</a></li>
+          <li>Branlard, E., Meyer Forsting, A. &ldquo;Assessing the blockage effect of wind turbines and wind farms using an analytical vortex model.&rdquo; <span class="venue">Wind Energy, 2020.</span> <a href="https://doi.org/10.1002/we.2546">DOI</a></li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure class="narrow"><img src="/assets/img/vortex-cylinder.jpg" alt="Velocity field about a 5 &times; 5 wind farm with a spacing of five diameters, from the Gauss wake model of FLORIS coupled to the vortex cylinder model." loading="lazy"><figcaption>Velocity field about a 5 &times; 5 wind farm with a spacing of five diameters, from the Gauss wake model of FLORIS coupled to the vortex cylinder model. From Branlard and Meyer Forsting, Wind Energy, 2020 (CC BY 4.0).</figcaption></figure>
+      </div>
+    </div>
+    <div class="topic" id="tip-loss">
+      <div class="text">
+        <h3>Tip-loss corrections</h3>
+        <p>Blade element momentum (BEM) codes use Prandtl&rsquo;s tip-loss correction, which relies on simplified vortex theory and assumes optimal operating conditions and no wake expansion. Using a lifting-line code and helical vortex filament solutions, we derived tip-loss corrections that account for wake expansion, roll-up and distortion, and compared them with the corrections of Prandtl and Glauert.</p>
+        <p>In these studies, wake expansion reduced the tip losses and had a greater influence than wake distortion.</p>
+        <ul class="papers">
+          <li>Branlard, E., Dixon, K., Gaunaa, M. &ldquo;Vortex methods to answer the need for improved understanding and modelling of tip-loss factors.&rdquo; <span class="venue">IET Renewable Power Generation, 2012.</span> <a href="https://doi.org/10.1049/iet-rpg.2012.0283">DOI</a></li>
+          <li>Branlard, E., Gaunaa, M. &ldquo;Development of new tip-loss corrections based on vortex theory and vortex methods.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2014.</span> <a href="https://doi.org/10.1088/1742-6596/555/1/012012">DOI</a></li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure><img src="/assets/img/tip-loss.jpg" alt="Trailed vorticity path for a one-bladed rotor: (a) without and (b) with tangential induction, (c) helix angle related to the induced velocities." loading="lazy"><figcaption>Trailed vorticity path for a one-bladed rotor: (a) without and (b) with tangential induction, (c) helix angle related to the induced velocities. From Branlard and Gaunaa, J. Phys.: Conf. Ser., 2014 (CC BY 3.0).</figcaption></figure>
+      </div>
+    </div>
+    <div class="topic flip" id="vortex-particles">
+      <div class="text">
+        <h3>Vortex particle methods and turbulence</h3>
+        <p>We applied vortex particle methods to the aeroelastic simulation of a wind turbine in sheared and turbulent inflow, with the vortex code coupled to an aeroelastic code. Most vortex-method formulations of shear assume a frozen shear and omit two source terms of the vorticity equation. With an unfrozen shear, the wake no longer shows the strong upward motion obtained with a frozen shear, and the interaction between the shear and turbulence vorticity reduces the decay of the turbulence.</p>
+        <p>A simple vortex particle approach was also used to study the impact of a wind turbine on the incoming turbulence.</p>
+        <ul class="papers">
+          <li>Branlard, E., Papadakis, G., Gaunaa, M., Winckelmans, G., Larsen, T. J. &ldquo;Aeroelastic large eddy simulations using vortex methods: unfrozen turbulent and sheared inflow.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2015.</span> <a href="https://doi.org/10.1088/1742-6596/625/1/012019">DOI</a></li>
+          <li>Branlard, E., Gaunaa, M., Mercier, P., Voutsinas, S. &ldquo;Impact of a wind turbine on turbulence: un-freezing turbulence by means of a simple vortex particle approach.&rdquo; <span class="venue">J. Wind Eng. Ind. Aerodyn., 2016.</span> <a href="https://doi.org/10.1016/j.jweia.2016.01.002">DOI</a></li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure><img src="/assets/img/vortex-particles.jpg" alt="Vorticity in the wake of the turbine with an erroneous frozen-shear formulation (top) and with an unfrozen shear and full interaction (bottom)." loading="lazy"><figcaption>Vorticity in the wake of the turbine with an erroneous frozen-shear formulation (top) and with an unfrozen shear and full interaction (bottom). From Branlard et al., J. Phys.: Conf. Ser., 2015 (CC BY 3.0).</figcaption></figure>
+      </div>
+    </div>
+    <div class="topic" id="stochastic">
+      <div class="text">
+        <h3>Stochastic methods for wind turbine loads</h3>
+        <p>Current design methods account for the stochasticity of the environmental conditions with many time-domain simulations that use different random seeds; this approach is non-intrusive because the deterministic model is called many times without changing its equations. Intrusive methods act on the stochastic variables directly and give the probability density functions of the states and outputs as functions of those of the inputs.</p>
+        <p>We illustrate such methods, including the Fokker-Planck equation, on a reduced-order wind turbine model with one degree of freedom, for linear and nonlinear models.</p>
+        <ul class="papers">
+          <li>Branlard, E., Frontin, C., Maack, J., Laird, D. &ldquo;Using intrusive approaches as a step towards accounting for stochasticity in wind turbine design.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2024.</span> <a href="https://doi.org/10.1088/1742-6596/2767/8/082001">DOI</a></li>
+          <li>Branlard, E. &ldquo;Exploring Fokker-Planck and stochastic linear models for wind turbine load prediction.&rdquo; <span class="venue">IMAC-XLIV conference (abstract), Palm Springs, 2026.</span></li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure><img src="/assets/img/stochastic.jpg" alt="Left: forcing, position and velocity from the sampling approach. Right: probability density function of the position from sampling, linear theory and the steady-state Fokker-Planck method." loading="lazy"><figcaption>Left: forcing, position and velocity from the sampling approach. Right: probability density function of the position from sampling, linear theory and the steady-state Fokker-Planck method. From Branlard et al., J. Phys.: Conf. Ser., 2024 (CC BY 4.0).</figcaption></figure>
+      </div>
+    </div>
+    <div class="topic flip" id="validation">
+      <div class="text">
+        <h3>Model validation and code comparisons</h3>
+        <p>We take part in validation and code-comparison projects. OpenFAST was compared with weeks of measurements from a 2.8 MW land-based turbine, using turbulent inflows generated from the measured wind for 253 ten-minute periods.</p>
+        <p>In Phase III of the OC6 project (IEA Wind Task 30), models were validated against wind tunnel tests of a 1:75 scale turbine undergoing large platform motion. In IEA Wind Task 29, more than 19 simulation tools were compared with field measurements from the 2 MW DanAero turbine in axial, sheared and yawed inflow.</p>
+        <ul class="papers">
+          <li>Brown, K., Bortolotti, P., Branlard, E., et al. &ldquo;One-to-one aeroservoelastic validation of operational loads and performance of a 2.8 MW wind turbine model in OpenFAST.&rdquo; <span class="venue">Wind Energy Science, 2024.</span> <a href="https://doi.org/10.5194/wes-9-1791-2024">DOI</a></li>
+          <li>Bergua, R., Branlard, E., et al. &ldquo;OC6 Project Phase III: validation of the aerodynamic loading on a wind turbine rotor undergoing large motion caused by a floating support structure.&rdquo; <span class="venue">Wind Energy Science, 2023.</span> <a href="https://doi.org/10.5194/wes-8-465-2023">DOI</a></li>
+          <li>Boorsma, K., Branlard, E., et al. &ldquo;Progress in validation of rotor aerodynamic codes using field data.&rdquo; <span class="venue">Wind Energy Science, 2023.</span> <a href="https://doi.org/10.5194/wes-8-211-2023">DOI</a></li>
+        </ul>
+      </div>
+      <div class="figs">
+        <figure><img src="/assets/img/validation.jpg" alt="Prototype turbine and instrumentation during the RAAW project." loading="lazy"><figcaption>Prototype turbine and instrumentation during the RAAW project. From Brown et al., Wind Energy Science, 2024 (CC BY 4.0).</figcaption></figure>
+      </div>
+    </div>
+    <div class="topic" id="misc">
+      <div class="text">
+        <h3>Other topics</h3>
+        <p>Other work includes the retrieval of wind statistics from the average Doppler spectrum of a continuous-wave lidar, the nonlinear yaw response of tail fins for small wind turbines, and a machine-learning model of unsteady aerodynamics and dynamic stall.</p>
+        <ul class="papers">
+          <li>Branlard, E., Pedersen, A., Mann, J., Angelou, N., Fischer, A., Mikkelsen, T., et al. &ldquo;Retrieving wind statistics from average spectrum of continuous-wave lidar.&rdquo; <span class="venue">Atmospheric Measurement Techniques, 2013.</span> <a href="https://doi.org/10.5194/amt-6-1673-2013">DOI</a></li>
+          <li>Khedr, A., Hammam, M., Gupta, A., Branlard, E., Castellani, F., Wood, D. H. &ldquo;The nonlinear behaviour of generic tail fins for small wind turbines.&rdquo; <span class="venue">Journal of Renewable and Sustainable Energy, 2025.</span> <a href="https://doi.org/10.1063/5.0217729">DOI</a></li>
+          <li>Vijayakumar, G., Yellapantula, S., Branlard, E., Ananthan, S. &ldquo;Enhancement of unsteady and 3D aerodynamics models using machine learning.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2019.</span> <a href="https://doi.org/10.1088/1742-6596/1452/1/012065">DOI</a></li>
+        </ul>
+      </div>
+      <div class="figs"></div>
+    </div>
   </div>
 </section>
 
-<section id="projects">
-  <div class="wrap grid cols-2">
-    <div>
-      <div class="kicker">Funding</div><h2>Funded projects</h2>
-      <ul>
-        <li><strong>Code Development and Application Support for OpenFAST and FAST.Farm</strong> (PI), Alliance for Sustainable Energy, LLC, 2024, 3 years.</li>
-        <li><strong>Physics-Based Digital Twin Solutions for Health Monitoring of Offshore Energy System</strong> (PI; Co-PI: J. Jonkman), Ocean Energy Safety Institute, 2025, 1 year.</li>
-        <li><strong>Academic Center for Reliability and Resilience of Offshore Wind (ARROW)</strong> (Co-PI; PI: S. Arwade), Department of Energy and Mass CEC, 2024, 3 years.</li>
-        <li><strong>Open textbook for MIE 344 Dynamic Systems</strong> (PI), Open Education Initiative, UMass Libraries, 2026.</li>
-      </ul>
-    </div>
-    <div>
-      <div class="kicker">Collaborations</div><h2>Partners</h2>
-      <p>We work closely with US and international colleagues at the National Laboratory of the Rockies, Sandia National Laboratories, the Technical University of Denmark (DTU), the University of Florence and IEA Wind Task 47.</p>
-      
-    </div>
+<section id="collaborations">
+  <div class="wrap prose">
+    <div class="kicker">Collaborations</div><h2>Partners</h2>
+    <p>We work closely with US and international colleagues at the National Laboratory of the Rockies, Sandia National Laboratories, the Technical University of Denmark (DTU), the University of Florence and IEA Wind Task 47.</p>
+    <p>Students and their projects are on the <a href="/group/">group page</a>.</p>
   </div>
 </section>
 
 <section class="alt" id="publications">
   <div class="wrap prose">
     <div class="kicker">Publications</div><h2>All publications</h2>
-    <p>The full list of publications is in the <a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a>. Short posts about several papers are on the blog under <a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">#publications</a>.</p>
+    <p>The full list, with DOI links, is on the <a href="/publications/">publications page</a>.</p>
   </div>
 </section>
 
-<!-- footer:start -->
-<footer class="site-footer">
-  <div class="wrap">
-    <div>
+<!-- ribbon-footer:start. Shared file, identical on both sites. -->
+<footer class="eb-rb rb-footer">
+  <div class="rb-wrap">
+    <div class="rb-foot-id">
       <strong>Emmanuel Branlard</strong><br>
       Associate Professor, Mechanical and Industrial Engineering, UMass Amherst<br>
       <a href="mailto:ebranlard@umass.edu">ebranlard@umass.edu</a>
     </div>
-    <ul>
+    <ul class="rb-foot-links">
+      <li><a href="https://ebranlard.github.io/contact/">Contact</a></li>
       <li><a href="https://github.com/ebranlard/">GitHub</a></li>
-      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a></li>
+      <li><a href="https://scholar.google.com/citations?user=CckjLksAAAAJ">Google Scholar</a></li>
       <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
-      <li><a href="/consulting/">OuiWind LLC</a></li>
+      <li><a href="https://ebranlard.github.io/consulting/">OuiWind LLC</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a></li>
     </ul>
   </div>
 </footer>
-<script src="/assets/js/nav.js"></script>
-<!-- footer:end -->
+<!-- ribbon-footer:end -->
+<script src="/assets/ribbon/nav.js"></script>
 </body>
 </html>

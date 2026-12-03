@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tools: Emmanuel Branlard</title>
+  <meta name="description" content="Open-source tools by Emmanuel Branlard: wind energy, CFD and vortex methods, dynamics and estimation, data visualization, web apps.">
+  <meta property="og:title" content="Tools: Emmanuel Branlard">
+  <meta property="og:description" content="Open-source tools by Emmanuel Branlard: wind energy, CFD and vortex methods, dynamics and estimation, data visualization, web apps.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e8a'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/ribbon/ribbon.css">
+</head>
+<body data-site="work">
+<!-- ribbon:start. Shared file, identical on ebranlard.github.io (/assets/ribbon/) and the free.fr blog (/_includes/ribbon/). Edit both copies together. -->
+<header class="eb-rb rb-header" id="rb-top">
+  <div class="rb-wrap">
+    <a class="rb-brand" href="https://ebranlard.github.io/"><span class="rb-badge" aria-hidden="true">EB</span><span class="rb-name">Emmanuel Branlard</span></a>
+    <button type="button" class="rb-toggle" id="rb-toggle" aria-expanded="false" aria-controls="rb-nav">Menu</button>
+    <nav class="rb-nav" id="rb-nav" aria-label="Main">
+      <ul class="rb-menu">
+        <li class="rb-item"><a class="rb-link" href="https://ebranlard.github.io/">Home</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/research/">Research</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/research/">Research topics</a></li>
+            <li><a href="https://ebranlard.github.io/group/">Group</a></li>
+            <li><a href="https://ebranlard.github.io/publications/">Publications</a></li>
+          </ul>
+        </li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/tools/">Tools</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/tools/#wind-energy">Wind energy</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#cfd-vortex">CFD and vortex methods</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#dynamics">Dynamics, estimation and control</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#data-viz">Data and visualization</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#web-apps">Web apps and teaching demos</a></li>
+          </ul>
+        </li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/teaching/">Teaching</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/teaching/#courses">Courses</a></li>
+            <li><a href="https://ebranlard.github.io/apps/">Small apps</a></li>
+            <li><a href="https://ebranlard.github.io/teaching/#books">Books</a></li>
+          </ul>
+        </li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/consulting/">Consulting</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/consulting/">OuiWind LLC</a></li>
+            <li><a href="https://ebranlard.github.io/consulting/#services">Services</a></li>
+            <li><a href="https://ebranlard.github.io/consulting/#contact">Contact</a></li>
+          </ul>
+        </li>
+        <li class="rb-item"><a class="rb-link" href="https://ebranlard.github.io/contact/">Contact</a></li>
+        <li class="rb-item"><a class="rb-link" href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
+        <li class="rb-item rb-has-sub rb-blog" data-rb-host="emmanuel-branlard.pages-perso.free.fr"><a class="rb-link" href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+          <ul class="rb-sub">
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog home</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/posts/">All posts</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/wind-energy">#wind-energy</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/programming">#programming</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/software">#software</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">#publications</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/programs/">Programs</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/music/">Music</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="rb-switch" role="group" aria-label="Choose site">
+      <a class="rb-sw rb-sw-work" href="https://ebranlard.github.io/">Work</a><a class="rb-sw rb-sw-personal" href="https://emmanuel-branlard.pages-perso.free.fr/">Personal</a>
+    </div>
+  </div>
+</header>
+<!-- ribbon:end -->
+<header class="hero small"><div class="wrap">
+  <p class="eyebrow">Tools</p><h1>Software and apps</h1><p>Open-source tools I develop or contribute to, and tools I use, grouped by field. Some tools appear in more than one group. Role labels: <b>Developer</b> (I created it or am the main developer), <b>Contributor</b>, <b>User</b>. All my repositories: <a href="https://github.com/ebranlard/" style="color:#fff">github.com/ebranlard</a>.</p>
+</div></header>
+<section style="padding-bottom:0">
+  <div class="wrap"><div class="topic-index"><a href="#wind-energy">Wind energy</a><a href="#cfd-vortex">CFD and vortex methods</a><a href="#dynamics">Dynamics, estimation and control</a><a href="#data-viz">Data and visualization</a><a href="#web-apps">Web apps and teaching demos</a></div></div>
+</section>
+<section id="wind-energy">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Tools</div><h2>Wind energy</h2><p>Simulation and analysis tools for wind turbines.</p></div>
+    <div class="grid cols-3">
+      <a class="card" href="https://github.com/OpenFAST/openfast"><h3>OpenFAST <span class="role" title="My role">Contributor</span></h3><p>Wind turbine simulation tool that builds on FAST v8; FAST.Farm extends it to multi-turbine wind farms. Managed by a team at the National Laboratory of the Rockies.</p></a>
+      <a class="card" href="https://github.com/OpenFAST/openfast_toolbox"><h3>openfast_toolbox <span class="role" title="My role">Contributor</span></h3><p>Python package to work with OpenFAST: scripts to set up models, run simulations and postprocess the results.</p></a>
+      <a class="card" href="https://github.com/ebranlard/welib"><h3>welib <span class="role dev" title="My role">Developer</span></h3><p>Wind energy library: Python and Matlab tools for aero-servo-hydro-elasticity (aerodynamics, controls, hydrodynamics, structure and elasticity).</p></a>
+      <a class="card" href="https://github.com/ebranlard/weio"><h3>weio <span class="role dev" title="My role">Developer</span></h3><p>Library to read and write files used in the wind energy community (CSV, Excel, OpenFAST, HAWC2 and others).</p></a>
+      <a class="card" href="https://github.com/ebranlard/YAMS"><h3>YAMS <span class="role dev" title="My role">Developer</span></h3><p>Yet Another Multibody Solver: structural dynamics tools, beam theory, FEM and more, in Python and Matlab.</p></a>
+      <a class="card" href="https://github.com/ebranlard/pyDatView"><h3>pyDatView <span class="role dev" title="My role">Developer</span></h3><p>Cross-platform GUI to plot tabulated data from files or pandas dataframes, with FFT and probability plots.</p></a>
+    </div>
+  </div>
+</section>
+<section id="cfd-vortex" class="alt">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Tools</div><h2>CFD and vortex methods</h2><p>Tools for computational fluid dynamics and vortex methods.</p></div>
+    <div class="grid cols-3">
+      <a class="card" href="https://github.com/ebranlard/nalulib"><h3>nalulib <span class="role dev" title="My role">Developer</span></h3><p>Small tools to work with airfoils in Nalu-Wind and with 2D and 3D airfoil meshes.</p></a>
+      <a class="card" href="https://github.com/kynema/kynema-ugf"><h3>Kynema <span class="role" title="My role">User</span></h3><p>Kynema-UGF (formerly Nalu-Wind): an unstructured-grid, massively parallel, incompressible-flow solver developed by the National Laboratory of the Rockies and Sandia National Laboratories.</p></a>
+      <a class="card" href="https://github.com/ebranlard/welib/tree/dev/welib/vortilib"><h3>vortilib (in welib) <span class="role dev" title="My role">Developer</span></h3><p>Vortex methods and vortex theory library, now part of welib.</p></a>
+      <a class="card" href="https://github.com/ebranlard/wiz"><h3>wiz <span class="role dev" title="My role">Developer</span></h3><p>Wake and induction zone models for wind farm calculations: vortex cylinder, vortex dipole and self-similar models.</p></a>
+      <a class="card" href="https://openfast.readthedocs.io/"><h3>OLAF (free vortex wake in OpenFAST) <span class="role" title="My role">Contributor</span></h3><p>Free vortex wake module of OpenFAST, for the aerodynamics of highly flexible turbines and of rotors with large motions.</p></a>
+    </div>
+  </div>
+</section>
+<section id="dynamics">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Tools</div><h2>Dynamics, estimation and control</h2><p>Structural dynamics, multibody models and state estimation.</p></div>
+    <div class="grid cols-3">
+      <a class="card" href="https://github.com/ebranlard/YAMS"><h3>YAMS <span class="role dev" title="My role">Developer</span></h3><p>Yet Another Multibody Solver: structural dynamics tools, beam theory, FEM and more.</p></a>
+      <a class="card" href="https://github.com/ebranlard/welib/tree/dev/welib/yams"><h3>Symbolic multibody (welib.yams) <span class="role dev" title="My role">Developer</span></h3><p>Symbolic and numerical multibody tools in welib (Kane&rsquo;s method and recursive formulations), used for the framework of Branlard and Geisler (2022).</p></a>
+      <a class="card" href="https://github.com/ebranlard/wtDigiTwin"><h3>wtDigiTwin <span class="role dev" title="My role">Developer</span></h3><p>Digital twin for wind turbines: estimates loads, motions and environmental conditions of an operating turbine from SCADA measurements and a turbine model.</p></a>
+    </div>
+  </div>
+</section>
+<section id="data-viz" class="alt">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Tools</div><h2>Data and visualization</h2><p>Reading, plotting and visualizing data.</p></div>
+    <div class="grid cols-3">
+      <a class="card" href="https://github.com/ebranlard/pyDatView"><h3>pyDatView <span class="role dev" title="My role">Developer</span></h3><p>Cross-platform GUI to plot tabulated data from files or pandas dataframes.</p></a>
+      <a class="card" href="https://github.com/ebranlard/weio"><h3>weio <span class="role dev" title="My role">Developer</span></h3><p>Library to read and write wind energy file formats; used by pyDatView.</p></a>
+      <a class="card" href="https://github.com/ebranlard/viz3Danim"><h3>viz3Danim <span class="role dev" title="My role">Developer</span></h3><p>Interactive visualization of 3D structures, mode shapes and animations in a web browser, using a JSON file format. No installation needed.</p></a>
+    </div>
+  </div>
+</section>
+<section id="web-apps">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">Tools</div><h2>Web apps and teaching demos</h2><p>Apps that run in the browser.</p></div>
+    <div class="grid cols-3">
+      <a class="card" href="/viz3Danim/index.html?load=examples/OC4_Jacket_All.sum.json"><h3>viz3Danim <span class="role dev" title="My role">Developer</span></h3><p>Open the mode-shape viewer with an example (offshore jacket).</p></a>
+      <a class="card" href="/fft-decomposition/"><h3>FFT Decomposition <span class="role dev" title="My role">Developer</span></h3><p>Class demo: decompose signals into Fourier components.</p></a>
+      <a class="card" href="/chopsticks/"><h3>Chopsticks arm dynamics <span class="role dev" title="My role">Developer</span></h3><p>Class demo: simple versus multi-degree-of-freedom arms, with an animation.</p></a>
+      <a class="card" href="/apps/"><h3>All small apps</h3><p>The list of small apps, with screenshots.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ribbon-footer:start. Shared file, identical on both sites. -->
+<footer class="eb-rb rb-footer">
+  <div class="rb-wrap">
+    <div class="rb-foot-id">
+      <strong>Emmanuel Branlard</strong><br>
+      Associate Professor, Mechanical and Industrial Engineering, UMass Amherst<br>
+      <a href="mailto:ebranlard@umass.edu">ebranlard@umass.edu</a>
+    </div>
+    <ul class="rb-foot-links">
+      <li><a href="https://ebranlard.github.io/contact/">Contact</a></li>
+      <li><a href="https://github.com/ebranlard/">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=CckjLksAAAAJ">Google Scholar</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
+      <li><a href="https://ebranlard.github.io/consulting/">OuiWind LLC</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- ribbon-footer:end -->
+<script src="/assets/ribbon/nav.js"></script>
+</body>
+</html>

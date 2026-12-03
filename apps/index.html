@@ -10,91 +10,72 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e8a'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3EEB%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/assets/css/theme.css">
   <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/ribbon/ribbon.css">
 </head>
-<body>
-<!-- nav:start (generated from website-unify/menu.py; same menu as the free.fr blog) -->
-<header class="site-header"><div class="wrap">
-  <div class="brand"><a class="brand-name" href="/">Emmanuel Branlard</a></div>
-  <div class="menu-bar">
-    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li class="has-sub">
-          <a href="/research/">Research</a>
-          <ul class="sub">
-            <li><a href="/research/#topics">All research topics</a></li>
-            <li><a href="/research/#unsteady-airfoil">Unsteady airfoil aerodynamics</a></li>
-            <li><a href="/research/#stability">Aeroelastic stability</a></li>
-            <li><a href="/research/#skewed-inflow">Rotors in yawed inflow</a></li>
-            <li><a href="/research/#wakes">Wakes in wind farms</a></li>
-            <li><a href="/research/#lifting-line">Lifting-line and vortex methods</a></li>
-            <li><a href="/research/#multibody">Structural and multibody models</a></li>
-            <li><a href="/research/#digital-twins">Digital twins</a></li>
-            <li><a href="/apps/#software">Open-source software</a></li>
-            <li><a href="/research/#projects">Funded projects</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">Publication posts</a></li>
+<body data-site="work">
+<!-- ribbon:start. Shared file, identical on ebranlard.github.io (/assets/ribbon/) and the free.fr blog (/_includes/ribbon/). Edit both copies together. -->
+<header class="eb-rb rb-header" id="rb-top">
+  <div class="rb-wrap">
+    <a class="rb-brand" href="https://ebranlard.github.io/"><span class="rb-badge" aria-hidden="true">EB</span><span class="rb-name">Emmanuel Branlard</span></a>
+    <button type="button" class="rb-toggle" id="rb-toggle" aria-expanded="false" aria-controls="rb-nav">Menu</button>
+    <nav class="rb-nav" id="rb-nav" aria-label="Main">
+      <ul class="rb-menu">
+        <li class="rb-item"><a class="rb-link" href="https://ebranlard.github.io/">Home</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/research/">Research</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/research/">Research topics</a></li>
+            <li><a href="https://ebranlard.github.io/group/">Group</a></li>
+            <li><a href="https://ebranlard.github.io/publications/">Publications</a></li>
           </ul>
         </li>
-        <li><a href="/group/">Group</a></li>
-        <li class="has-sub">
-          <a href="/teaching/" aria-current="page">Teaching</a>
-          <ul class="sub">
-            <li><a href="/teaching/#courses">Courses</a></li>
-            <li><a href="/apps/">Small apps</a></li>
-            <li><a href="/teaching/#books">Books</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/tools/">Tools</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/tools/#wind-energy">Wind energy</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#cfd-vortex">CFD and vortex methods</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#dynamics">Dynamics, estimation and control</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#data-viz">Data and visualization</a></li>
+            <li><a href="https://ebranlard.github.io/tools/#web-apps">Web apps and teaching demos</a></li>
           </ul>
         </li>
-        <li class="has-sub">
-          <a href="/consulting/">Consulting</a>
-          <ul class="sub">
-            <li><a href="/consulting/">OuiWind LLC</a></li>
-            <li><a href="/consulting/#services">Services</a></li>
-            <li><a href="/consulting/#contact">Contact</a></li>
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/teaching/">Teaching</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/teaching/#courses">Courses</a></li>
+            <li><a href="https://ebranlard.github.io/apps/">Small apps</a></li>
+            <li><a href="https://ebranlard.github.io/teaching/#books">Books</a></li>
           </ul>
         </li>
-        <li class="has-sub">
-          <a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
-          <ul class="sub">
+        <li class="rb-item rb-has-sub"><a class="rb-link" href="https://ebranlard.github.io/consulting/">Consulting</a>
+          <ul class="rb-sub">
+            <li><a href="https://ebranlard.github.io/consulting/">OuiWind LLC</a></li>
+            <li><a href="https://ebranlard.github.io/consulting/#services">Services</a></li>
+            <li><a href="https://ebranlard.github.io/consulting/#contact">Contact</a></li>
+          </ul>
+        </li>
+        <li class="rb-item"><a class="rb-link" href="https://ebranlard.github.io/contact/">Contact</a></li>
+        <li class="rb-item"><a class="rb-link" href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
+        <li class="rb-item rb-has-sub rb-blog" data-rb-host="emmanuel-branlard.pages-perso.free.fr"><a class="rb-link" href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a>
+          <ul class="rb-sub">
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog home</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/posts/">All posts</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/wind-energy/">#wind-energy</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/programming/">#programming</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/wind-energy">#wind-energy</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/programming">#programming</a></li>
+            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/software">#software</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/tags/publications">#publications</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/papers/">Papers and theses</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/programs/">Programs</a></li>
             <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/music/">Music</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/work/sites/">Sites</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
-            <li><a href="https://emmanuel-branlard.pages-perso.free.fr/author/contact/">Contact</a></li>
           </ul>
         </li>
       </ul>
     </nav>
-  </div>
-</div></header>
-<!-- nav:end -->
-<header class="hero small"><div class="wrap">
-  <p class="eyebrow">Small apps &amp; software</p><h1>Open-source software and small apps</h1><p>Tools I write and maintain for the wind energy community, plus browser apps for teaching and experiments. Everything runs from my GitHub account.</p>
-</div></header>
-<section id="software">
-  <div class="wrap">
-    <div class="section-head"><div class="kicker">Software</div><h2>Open-source software</h2>
-      <p>All projects: <a href="https://github.com/ebranlard/">github.com/ebranlard</a>.</p></div>
-    <div class="grid cols-3">
-      <a class="card" href="https://github.com/ebranlard/pyDatView"><h3>pyDatView</h3><p>A crossplatform GUI to plot tabulated data from files (e.g. CSV, Excel, OpenFAST, HAWC2, Flex...), or python pandas dataframes.</p><span class="tag">Python</span></a>
-      <a class="card" href="https://github.com/ebranlard/welib"><h3>welib</h3><p>Wind energy library: python and matlab tools for wind turbine analyses.</p><span class="tag">Python</span></a>
-      <a class="card" href="https://github.com/ebranlard/weio"><h3>weio</h3><p>Library to read and write files used in the wind energy community.</p><span class="tag">Python</span></a>
-      <a class="card" href="https://github.com/ebranlard/YAMS"><h3>YAMS</h3><p>Yet Another Multibody Solver: structural dynamics tools, beam theory, FEM and more.</p></a>
-      <a class="card" href="https://github.com/ebranlard/wtDigiTwin"><h3>wtDigiTwin</h3><p>A wind turbine digital twin based on YAMS.</p></a>
-      <a class="card" href="https://github.com/ebranlard/nalulib"><h3>nalulib</h3><p>Tools for multi-fidelity verification and validation of unsteady airfoil aerodynamics with Nalu-Wind.</p></a>
-      <a class="card" href="https://github.com/ebranlard/matlab2python"><h3>matlab2python</h3><p>Simple Matlab to Python converter.</p></a>
-      <a class="card" href="https://github.com/OpenFAST/openfast"><h3>OpenFAST</h3><p>OpenFAST turbine and wind farm simulation codes. I contribute pull requests, new features, bug fixes, documentation and forum answers.</p></a>
-      <a class="card" href="https://github.com/OpenFAST/python-toolbox"><h3>OpenFAST python-toolbox</h3><p>Collection of Python tools developed for use with OpenFAST.</p></a>
+    <div class="rb-switch" role="group" aria-label="Choose site">
+      <a class="rb-sw rb-sw-work" href="https://ebranlard.github.io/">Work</a><a class="rb-sw rb-sw-personal" href="https://emmanuel-branlard.pages-perso.free.fr/">Personal</a>
     </div>
   </div>
-</section>
-
+</header>
+<!-- ribbon:end -->
+<header class="hero small"><div class="wrap">
+  <p class="eyebrow">Teaching</p><h1>Small apps</h1><p>Apps that run in the browser, for wind energy and for teaching. My software libraries are on the <a href="/tools/" style="color:#fff">tools page</a>.</p>
+</div></header>
 <section class="alt" id="wind-apps">
   <div class="wrap">
     <div class="section-head"><div class="kicker">Wind energy apps</div><h2>Wind energy web apps</h2>
@@ -143,23 +124,25 @@
   </div>
 </section>
 
-<!-- footer:start -->
-<footer class="site-footer">
-  <div class="wrap">
-    <div>
+<!-- ribbon-footer:start. Shared file, identical on both sites. -->
+<footer class="eb-rb rb-footer">
+  <div class="rb-wrap">
+    <div class="rb-foot-id">
       <strong>Emmanuel Branlard</strong><br>
       Associate Professor, Mechanical and Industrial Engineering, UMass Amherst<br>
       <a href="mailto:ebranlard@umass.edu">ebranlard@umass.edu</a>
     </div>
-    <ul>
+    <ul class="rb-foot-links">
+      <li><a href="https://ebranlard.github.io/contact/">Contact</a></li>
       <li><a href="https://github.com/ebranlard/">GitHub</a></li>
-      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a></li>
+      <li><a href="https://scholar.google.com/citations?user=CckjLksAAAAJ">Google Scholar</a></li>
       <li><a href="https://emmanuel-branlard.pages-perso.free.fr/cv/">CV</a></li>
-      <li><a href="/consulting/">OuiWind LLC</a></li>
+      <li><a href="https://ebranlard.github.io/consulting/">OuiWind LLC</a></li>
+      <li><a href="https://emmanuel-branlard.pages-perso.free.fr/">Blog</a></li>
     </ul>
   </div>
 </footer>
-<script src="/assets/js/nav.js"></script>
-<!-- footer:end -->
+<!-- ribbon-footer:end -->
+<script src="/assets/ribbon/nav.js"></script>
 </body>
 </html>
