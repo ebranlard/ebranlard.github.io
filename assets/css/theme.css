@@ -19,6 +19,10 @@
   --color-hero-from:   #0c2a3f;   /* hero gradient start */
   --color-hero-to:     #0b6e8a;   /* hero gradient end */
   --color-hero-text:   #ffffff;
+  --color-warm:        #f5c518;   /* sunny yellow, used with the teal accent */
+  --color-coral:       #ef6f4d;   /* coral */
+  --color-warm-soft:   #fff3c4;
+  --color-warm-text:   #8a4e12;
 
   /* --- Fonts (system fonts = fastest; swap for any webfont if you like) --- */
   --font-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -30,7 +34,7 @@
   --line-height:     1.65;
   --content-width:   1060px;      /* max width of page content */
   --text-width:      72ch;        /* max width of long paragraphs */
-  --radius:          12px;        /* card / image corners */
+  --radius:          18px;        /* card / image corners */
   --shadow:          0 1px 2px rgba(12,42,63,.06), 0 6px 20px rgba(12,42,63,.07);
   --section-padding: 4.5rem;      /* vertical space between sections */
 }
@@ -50,6 +54,10 @@
     --color-border:      #263946;
     --color-hero-from:   #08141c;
     --color-hero-to:     #0b5870;
+    --color-warm:        #ffd15a;
+    --color-coral:       #ff9678;
+    --color-warm-soft:   #3d3418;
+    --color-warm-text:   #ffd9a0;
     --shadow:            0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
   }
 }
