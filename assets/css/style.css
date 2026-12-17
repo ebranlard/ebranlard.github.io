@@ -27,16 +27,7 @@ small, .muted { color: var(--color-text-muted); }
 .hero h1, .hero h2 { color: var(--color-hero-text); }
 .hero .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; opacity: .8; margin-bottom: .8rem; }
 .hero p { max-width: 62ch; font-size: 1.12rem; opacity: .95; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 1.5rem; align-items: center; }
-.hero-turbine { width: 160px; height: 176px; justify-self: end; }
-.hero-turbine svg { display: block; width: 160px; height: 176px; }
-.turbine-rotor { transform-box: fill-box; transform-origin: center; animation: rotate 6s linear infinite; }
-.turbine-waves { animation: wave-bob 3.6s ease-in-out infinite; }
-.turbine-cloud { animation: cloud-drift 7s ease-in-out infinite; }
-.turbine-cloud-b { animation-delay: -2.5s; }
-@keyframes rotate { to { transform: rotate(360deg); } }
-@keyframes wave-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
-@keyframes cloud-drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
 .avatar { width: 220px; height: 220px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12);
   border: 2px solid rgba(255,255,255,.35); font-size: 4rem; font-weight: 700; letter-spacing: .05em; }
 .hero.small { padding: 3rem 0 2.5rem; }
@@ -113,15 +104,13 @@ figcaption { font-size: .85rem; color: var(--color-text-muted); margin-top: .5re
 @media (max-width: 640px) {
   :root { --section-padding: 3rem; }
   .hero { padding: 3rem 0 2.5rem; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr) 90px; gap: .75rem; }
-  .hero-turbine, .hero-turbine svg { width: 90px; height: 99px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .avatar { width: 110px; height: 110px; font-size: 2rem; order: -1; }
   .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr; }
   .book { grid-template-columns: 5rem 1fr; gap: 1rem; }
   .timeline li { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .turbine-rotor, .turbine-waves, .turbine-cloud { animation: none; }
   .card, .btn { transition: none; }
   .card:hover, .btn:hover { transform: none; }
 }
