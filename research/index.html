@@ -88,8 +88,8 @@
     <div class="topic" id="unsteady-airfoil">
       <div class="text">
         <h3>Unsteady airfoil aerodynamics</h3>
-        <p>We compare unsteady airfoil aerodynamics models at three levels of fidelity: CFD simulations with Nalu-Wind (run through the Python framework nalulib), an unsteady lifting-surface vortex code, and the engineering models implemented in OpenFAST. The comparison covers static polars, pitch steps and frequency-domain transfer functions for four airfoils.</p>
-        <p>In a second study, the seven dynamic stall models available in OpenFAST are benchmarked against an open-access experimental dataset.</p>
+        <p>The aerodynamic forces on a blade section change with the angle at which the wind meets it. When the blade pitches or the wind varies, these forces do not follow the steady values immediately: they lag behind and depend on the recent motion. This unsteady behavior, including dynamic stall (flow separation on a rapidly pitching airfoil), affects the loads and the aeroelastic stability of long, flexible blades. The challenge is that simple engineering models must represent complex flow physics well enough for design.</p>
+        <p>We compare unsteady airfoil models at three levels of fidelity (CFD with Nalu-Wind, a lifting-surface vortex code and OpenFAST) and benchmark the seven dynamic stall models of OpenFAST against an open-access experimental dataset.</p>
         <ul class="papers">
           <li>Branlard, E., <u>Syed Ul Hassan, S.</u>, Bidadi, S., <u>Toccafondo, E.</u>, Melani, P., Papi, F., Bianchini, A., Bortolotti, P. &ldquo;Multi-fidelity verification and validation of unsteady airfoil aerodynamics models using open-source tools.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2026.</span> <a href="https://doi.org/10.1088/1742-6596/3224/4/042060">DOI</a></li>
           <li><u>Toccafondo, E.</u>, Papi, F., Melani, P., Branlard, E., Bianchini, A. &ldquo;A critical analysis of dynamic stall implementations in OpenFAST: from model accuracy to tuning tips.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2026.</span> <a href="https://doi.org/10.1088/1742-6596/3224/4/042007">DOI</a></li>
@@ -102,8 +102,8 @@
     <div class="topic flip" id="stability">
       <div class="text">
         <h3>Aeroelastic stability</h3>
-        <p>A generalized blade cross section is a reduced-order model whose aerodynamic and structural properties approximate those of the full blade. We use it to study how dynamic wake and dynamic stall affect the frequency and damping of the structure.</p>
-        <p>In OpenFAST, a dynamic inflow model and an unsteady aerodynamics model are written in continuous-time state-space form, so that linearized modal and stability analyses (Campbell diagrams) include these effects. We also assess Floquet theory as an alternative to the multi-blade coordinate transformation, using a simplified rotor model.</p>
+        <p>Aeroelastic stability concerns how the airflow and the flexible structure of a wind turbine interact. If the structure receives more energy from the flow than it dissipates, vibrations can grow; the damping of each mode of vibration tells whether they decay or grow. Predicting this damping is important for the design of long, flexible blades, and it is challenging because the aerodynamic forces depend on the motion and respond to it with a delay.</p>
+        <p>We study these effects with a generalized blade cross section, include dynamic inflow and unsteady aerodynamics in OpenFAST linearizations for modal and stability analyses, and assess Floquet theory as an alternative to the multi-blade coordinate transformation.</p>
         <ul class="papers">
           <li>Branlard, E., Jonkman, J., Porter, J. H., Vijayakumar, G., Jonkman, B., Mayda, E. A., Dixon, K. &ldquo;A generalized wind turbine cross section as a reduced-order model to gain insights in blade aeroelastic challenges.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2024.</span> <a href="https://doi.org/10.1088/1742-6596/2767/2/022005">DOI</a></li>
           <li>Branlard, E., Jonkman, B., Pirrung, G., Dixon, K., Jonkman, J. &ldquo;Dynamic inflow and unsteady aerodynamics models for modal and stability analyses in OpenFAST.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2022.</span> <a href="https://doi.org/10.1088/1742-6596/2265/3/032044">DOI</a></li>
@@ -117,8 +117,8 @@
     <div class="topic" id="skewed-inflow">
       <div class="text">
         <h3>Rotors in yawed inflow</h3>
-        <p>We modified the blade element momentum (BEM) algorithm of OpenFAST for large skewed inflow, using Glauert&rsquo;s skew correction with a continuous extension for high-thrust conditions, and verified it against a lifting-line vortex method and blade-resolved CFD.</p>
-        <p>An earlier vortex model, made of a bound vortex disk, a root vortex and a skewed vortex cylinder, gives the velocities induced by yawed or tilted rotors analytically or semi-analytically.</p>
+        <p>Wind turbines often operate with the rotor misaligned with the wind, for example when the rotor is yawed to steer its wake away from downstream turbines. In this skewed inflow, the flow through the rotor is no longer axisymmetric: the velocities vary around the rotation, and the wake is deflected sideways. Most design tools rely on blade element momentum (BEM) theory, which needs corrections in these conditions, especially at large yaw angles and high thrust.</p>
+        <p>We modified the BEM algorithm of OpenFAST for large skewed inflow and verified it against a lifting-line vortex method and blade-resolved CFD; an earlier analytical vortex model describes the velocities induced by yawed or tilted rotors.</p>
         <ul class="papers">
           <li>Branlard, E., Jonkman, J., Lee, B., Jonkman, B., Sigh, M., Mayda, E. A., Dixon, K. &ldquo;Improvements to the Blade Element Momentum Formulation of OpenFAST for Skewed Inflows.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2024.</span> <a href="https://doi.org/10.1088/1742-6596/2767/2/022003">DOI</a></li>
           <li>Branlard, E., Gaunaa, M. &ldquo;Cylindrical vortex wake model: skewed cylinder, application to yawed or tilted rotors.&rdquo; <span class="venue">Wind Energy, 2016.</span> <a href="https://doi.org/10.1002/we.1838">DOI</a></li>
@@ -131,8 +131,8 @@
     <div class="topic flip" id="wakes">
       <div class="text">
         <h3>Wakes in wind farms</h3>
-        <p>We implemented a time-varying formulation of the curled wake model in FAST.Farm. It produces wake profiles behind yawed turbines that include cross-flow velocities and wake asymmetry, and it was verified with large-eddy simulations.</p>
-        <p>A wake-added turbulence model adds the small-scale turbulence that comes from the breakdown of the wake. It supports wake asymmetry and the build-up of this turbulence across the wind farm, and its parameters were calibrated with large-eddy simulations.</p>
+        <p>A wind turbine slows down the wind that passes through it and leaves a wake of reduced speed and increased turbulence behind it. In a wind farm, downstream turbines operate in the wakes of upstream ones, which reduces their power and increases their fatigue loads. Wakes move and spread as the wind changes, and they become asymmetric behind yawed turbines, so engineering wake models must capture these effects at a low computational cost.</p>
+        <p>In FAST.Farm, we implemented a time-varying formulation of the curled wake model for wakes behind yawed turbines, and a wake-added turbulence model that accounts for the build-up of small-scale turbulence across the wind farm; both were verified or calibrated with large-eddy simulations.</p>
         <ul class="papers">
           <li>Branlard, E., Martinez-Tossas, L., Jonkman, J. &ldquo;A time-varying formulation of the curled wake model within the FAST.Farm framework.&rdquo; <span class="venue">Wind Energy, 2022.</span> <a href="https://doi.org/10.1002/we.2785">DOI</a></li>
           <li>Branlard, E., Jonkman, J., Platt, A., Thedin, R., Martinez-Tossas, L., Kretschmer, M. &ldquo;Development and Verification of an Improved Wake-Added Turbulence Model in FAST.Farm.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2024.</span> <a href="https://doi.org/10.1088/1742-6596/2767/9/092036">DOI</a></li>
@@ -145,8 +145,8 @@
     <div class="topic" id="lifting-line">
       <div class="text">
         <h3>Lifting-line and vortex methods</h3>
-        <p>We extended the AeroDyn module of OpenFAST to support arbitrary collections of wings, rotors and towers with arbitrary motions, for concepts such as multi-rotors, kites and vertical axis wind turbines. Some of the wind turbine simulations are compared with field measurements.</p>
-        <p>A free vortex wake method was added to OpenFAST to model the aerodynamics of highly flexible turbines and of floating turbines with large rotor motion.</p>
+        <p>Lifting-line methods represent a blade or wing by a line of bound vorticity and model the wake as a sheet of trailing vorticity. They sit between fast blade element momentum methods and costly CFD: they capture three-dimensional and unsteady effects, while remaining usable for design studies. They can also describe concepts that differ from the usual three-bladed rotor, such as vertical axis turbines, multi-rotor turbines or kites. The challenges include the accurate and stable description of the wake, and its interaction with flexible or moving structures.</p>
+        <p>We extended the AeroDyn module of OpenFAST with a lifting-line solver for arbitrary collections of wings, rotors and towers, and a free vortex wake method was added to OpenFAST for highly flexible and floating turbines.</p>
         <ul class="papers">
           <li>Branlard, E., Brownstein, I., Strom, B., Jonkman, J., Dana, S., Baring-Gould, E. &ldquo;A multipurpose lifting-line flow solver for arbitrary wind energy concepts.&rdquo; <span class="venue">Wind Energy Science, 7, 2022.</span> <a href="https://doi.org/10.5194/wes-7-455-2022">DOI</a></li>
           <li>Shaler, K., Branlard, E., Platt, A., Jonkman, J. &ldquo;Preliminary introduction of a free vortex wake method into OpenFAST.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2019.</span> <a href="https://doi.org/10.1088/1742-6596/1452/1/012064">DOI</a></li>
@@ -160,8 +160,8 @@
     <div class="topic flip" id="multibody">
       <div class="text">
         <h3>Structural and multibody models</h3>
-        <p>A symbolic framework, based on Kane&rsquo;s method and a nonlinear shape-function representation of flexible bodies, gives the linear and nonlinear equations of motion of multibody systems. We apply it to onshore and offshore wind turbine models and compare the results with OpenFAST.</p>
-        <p>In OpenFAST, a superelement formulation (Guyan and Craig-Bampton reduction) is used to simulate fixed-bottom substructures in sequential load calculations.</p>
+        <p>Structural dynamics models describe how the blades, tower and support structure of a wind turbine deform and vibrate under aerodynamic, gravitational and, offshore, wave loads. Multibody formulations combine rigid and flexible bodies, such as the tower, nacelle, shaft and blades, into one set of equations of motion. These models are the basis of load and stability calculations. The challenge is to keep them accurate enough for design while remaining fast enough to run many simulations.</p>
+        <p>We developed a symbolic framework, based on Kane&rsquo;s method, for the linear and nonlinear equations of motion of flexible multibody systems, and applied it to wind turbine models; in OpenFAST, a superelement formulation is used to simulate fixed-bottom substructures in sequential load calculations.</p>
         <ul class="papers">
           <li>Branlard, E., Geisler, J. &ldquo;A symbolic framework to obtain mid-fidelity models of flexible multibody systems with application to horizontal-axis wind turbines.&rdquo; <span class="venue">Wind Energy Science, 7, 2022.</span> <a href="https://doi.org/10.5194/wes-7-2351-2022">DOI</a></li>
           <li>Branlard, E., Shields, M., Anderson, B., Damiani, R., Wendt, F., Jonkman, J., Musial, W. &ldquo;Superelement reduction of substructures for sequential load calculations in OpenFAST.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2019.</span> <a href="https://doi.org/10.1088/1742-6596/1452/1/012033">DOI</a></li>
@@ -174,8 +174,8 @@
     <div class="topic" id="digital-twins">
       <div class="text">
         <h3>Digital twins</h3>
-        <p>A digital twin combines a linear model of the structure, a Kalman filter and measurements from the turbine to estimate quantities that are not measured directly.</p>
-        <p>For a floating wind turbine, it estimates the aerodynamic loads, the wind speed and the loads along the tower, and it was validated with measurements from the full-scale TetraSpar prototype. For monopiles, it estimates the wave elevation and the seabed moment from accelerometer and, optionally, inclinometer measurements.</p>
+        <p>Many quantities that matter for the operation and maintenance of wind turbines and offshore structures, such as loads inside the structure or the incoming wind and waves, are difficult or expensive to measure directly. A digital twin is a model that runs alongside a real structure and is fed by its sensors: it combines the model with the measurements to estimate these unmeasured quantities. This can support load monitoring, fatigue assessment and maintenance decisions. The challenge is to obtain reliable estimates from a limited set of sensors and from models that must remain simple enough to run in real time.</p>
+        <p>Our digital twins combine a linear structural model with a Kalman filter. We applied them to land-based turbines, to a floating turbine validated with the full-scale TetraSpar prototype, and to offshore monopiles, where wave elevation and seabed moment are estimated from accelerometer measurements.</p>
         <ul class="papers">
           <li>Branlard, E., Jonkman, J., Brown, C., Zhang, J. &ldquo;A digital-twin solution for floating offshore wind turbines validated using a full-scale prototype.&rdquo; <span class="venue">Wind Energy Science, 9, 2024.</span> <a href="https://doi.org/10.5194/wes-9-1-2024">DOI</a></li>
           <li>Branlard, E., Jonkman, J., <u>Hanak, J.</u>, Sirkis, L., Abdallah, I., Brown, C. &ldquo;A physics-based digital twin for wave elevation and seabed moment estimation of offshore monopiles.&rdquo; <span class="venue">OMAE 2026, Tokyo.</span></li>
@@ -189,8 +189,8 @@
     <div class="topic flip" id="vortex-cylinder">
       <div class="text">
         <h3>Vortex cylinder models and blockage</h3>
-        <p>The vortex system introduced by Joukowski in 1912, made of a bound vortex disk, a root vortex and a vortex cylinder, represents a rotor with an infinite number of blades and a finite tip-speed ratio. We derived the velocity components of each vortex element analytically in the entire domain. A superposition of concentric cylinders models rotors with a radially varying circulation; it contains a term, linked to the pressure drop due to the wake rotation, that the standard blade element momentum (BEM) algorithm does not include.</p>
-        <p>The cylindrical wake model is also used to assess the blockage effect of wind turbines and wind farms, with variants for a finite wake length, a finite tip-speed ratio and the proximity of the ground, and with a method to couple it to engineering wake models such as those of FLORIS.</p>
+        <p>The vortex cylinder model represents the wake of a rotor as a cylinder covered with vorticity, together with the vorticity bound to the rotor and a root vortex. With this idealization, the velocities induced by the rotor can be obtained analytically, which helps to understand rotor aerodynamics. A related effect is blockage: a rotor, or a whole wind farm, slows down the wind in front of it, which affects the power it produces. Accounting for blockage and for the rotation of the wake are challenges for simple rotor models.</p>
+        <p>We derived the velocity components of the vortex cylinder analytically, extended the model by superposing concentric cylinders for rotors with radially varying circulation, and used it to assess the blockage effect of wind turbines and wind farms.</p>
         <ul class="papers">
           <li>Branlard, E., Gaunaa, M. &ldquo;Cylindrical vortex wake model: right cylinder.&rdquo; <span class="venue">Wind Energy, 2014.</span> <a href="https://doi.org/10.1002/we.1800">DOI</a></li>
           <li>Branlard, E., Gaunaa, M. &ldquo;Superposition of vortex cylinders for steady and unsteady simulation of rotors of finite tip-speed ratio.&rdquo; <span class="venue">Wind Energy, 2015.</span> <a href="https://doi.org/10.1002/we.1899">DOI</a></li>
@@ -204,8 +204,8 @@
     <div class="topic" id="tip-loss">
       <div class="text">
         <h3>Tip-loss corrections</h3>
-        <p>Blade element momentum (BEM) codes use Prandtl&rsquo;s tip-loss correction, which relies on simplified vortex theory and assumes optimal operating conditions and no wake expansion. Using a lifting-line code and helical vortex filament solutions, we derived tip-loss corrections that account for wake expansion, roll-up and distortion, and compared them with the corrections of Prandtl and Glauert.</p>
-        <p>In these studies, wake expansion reduced the tip losses and had a greater influence than wake distortion.</p>
+        <p>Blade element momentum (BEM) methods assume an idealized rotor with many blades. A real rotor has a finite number of blades, and near the blade tip the flow leaks around the tip, which reduces the loads there. Tip-loss corrections account for this effect in BEM codes. The widely used correction of Prandtl relies on simplified vortex theory and assumes optimal operating conditions and no wake expansion, so improved corrections are of interest.</p>
+        <p>Using a lifting-line code and helical vortex filament solutions, we derived tip-loss corrections that account for wake expansion, roll-up and distortion. In these studies, wake expansion reduced the tip losses and had a greater influence than wake distortion.</p>
         <ul class="papers">
           <li>Branlard, E., Dixon, K., Gaunaa, M. &ldquo;Vortex methods to answer the need for improved understanding and modelling of tip-loss factors.&rdquo; <span class="venue">IET Renewable Power Generation, 2012.</span> <a href="https://doi.org/10.1049/iet-rpg.2012.0283">DOI</a></li>
           <li>Branlard, E., Gaunaa, M. &ldquo;Development of new tip-loss corrections based on vortex theory and vortex methods.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2014.</span> <a href="https://doi.org/10.1088/1742-6596/555/1/012012">DOI</a></li>
@@ -218,8 +218,8 @@
     <div class="topic flip" id="vortex-particles">
       <div class="text">
         <h3>Vortex particle methods and turbulence</h3>
-        <p>We applied vortex particle methods to the aeroelastic simulation of a wind turbine in sheared and turbulent inflow, with the vortex code coupled to an aeroelastic code. Most vortex-method formulations of shear assume a frozen shear and omit two source terms of the vorticity equation. With an unfrozen shear, the wake no longer shows the strong upward motion obtained with a frozen shear, and the interaction between the shear and turbulence vorticity reduces the decay of the turbulence.</p>
-        <p>A simple vortex particle approach was also used to study the impact of a wind turbine on the incoming turbulence.</p>
+        <p>Vortex particle methods describe the flow through its vorticity, carried by particles that move with the flow. They are suited to wakes and to sheared or turbulent inflow, and can be coupled to aeroelastic codes. For wind turbines, the interaction between the rotor, its wake and the incoming turbulence matters for loads and for the wakes in wind farms. Representing shear and turbulence consistently in vortex formulations is one of the challenges.</p>
+        <p>We applied vortex particle methods coupled to an aeroelastic code to a wind turbine in sheared and turbulent inflow, using an unfrozen shear formulation, and used a simple vortex particle approach to study the impact of a wind turbine on the incoming turbulence.</p>
         <ul class="papers">
           <li>Branlard, E., Papadakis, G., Gaunaa, M., Winckelmans, G., Larsen, T. J. &ldquo;Aeroelastic large eddy simulations using vortex methods: unfrozen turbulent and sheared inflow.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2015.</span> <a href="https://doi.org/10.1088/1742-6596/625/1/012019">DOI</a></li>
           <li>Branlard, E., Gaunaa, M., Mercier, P., Voutsinas, S. &ldquo;Impact of a wind turbine on turbulence: un-freezing turbulence by means of a simple vortex particle approach.&rdquo; <span class="venue">J. Wind Eng. Ind. Aerodyn., 2016.</span> <a href="https://doi.org/10.1016/j.jweia.2016.01.002">DOI</a></li>
@@ -232,8 +232,8 @@
     <div class="topic" id="stochastic">
       <div class="text">
         <h3>Stochastic methods for wind turbine loads</h3>
-        <p>Current design methods account for the stochasticity of the environmental conditions with many time-domain simulations that use different random seeds; this approach is non-intrusive because the deterministic model is called many times without changing its equations. Intrusive methods act on the stochastic variables directly and give the probability density functions of the states and outputs as functions of those of the inputs.</p>
-        <p>We illustrate such methods, including the Fokker-Planck equation, on a reduced-order wind turbine model with one degree of freedom, for linear and nonlinear models.</p>
+        <p>Wind and waves are random, so the loads on a wind turbine vary from one period of time to another. Design and fatigue assessments must account for this variability. The usual approach is to run many time-domain simulations with different random realizations of the wind and waves, which is costly. Stochastic methods instead describe the probability distributions of the loads directly, but they require working with the equations of the model.</p>
+        <p>We illustrate intrusive approaches, including the Fokker-Planck equation, on a reduced-order wind turbine model with one degree of freedom, for linear and nonlinear models.</p>
         <ul class="papers">
           <li>Branlard, E., Frontin, C., Maack, J., Laird, D. &ldquo;Using intrusive approaches as a step towards accounting for stochasticity in wind turbine design.&rdquo; <span class="venue">J. Phys.: Conf. Ser., 2024.</span> <a href="https://doi.org/10.1088/1742-6596/2767/8/082001">DOI</a></li>
           <li>Branlard, E. &ldquo;Exploring Fokker-Planck and stochastic linear models for wind turbine load prediction.&rdquo; <span class="venue">IMAC-XLIV conference (abstract), Palm Springs, 2026.</span></li>
@@ -246,8 +246,8 @@
     <div class="topic flip" id="validation">
       <div class="text">
         <h3>Model validation and code comparisons</h3>
-        <p>We take part in validation and code-comparison projects. OpenFAST was compared with weeks of measurements from a 2.8 MW land-based turbine, using turbulent inflows generated from the measured wind for 253 ten-minute periods.</p>
-        <p>In Phase III of the OC6 project (IEA Wind Task 30), models were validated against wind tunnel tests of a 1:75 scale turbine undergoing large platform motion. In IEA Wind Task 29, more than 19 simulation tools were compared with field measurements from the 2 MW DanAero turbine in axial, sheared and yawed inflow.</p>
+        <p>Wind turbine models are used to design turbines and to certify them, so their predictions must be checked against measurements and against other models. Validation compares simulations with experiments or field data, while code-to-code comparisons show where models differ. Both are challenging because the inflow is turbulent and never perfectly known, and because measurements are limited and uncertain.</p>
+        <p>We take part in validation and code-comparison projects: OpenFAST compared with measurements from a 2.8 MW land-based turbine, the OC6 project against wind tunnel tests of a scaled floating turbine, and IEA Wind Task 29, comparing more than 19 simulation tools with field measurements from the DanAero turbine.</p>
         <ul class="papers">
           <li>Brown, K., Bortolotti, P., Branlard, E., et al. &ldquo;One-to-one aeroservoelastic validation of operational loads and performance of a 2.8 MW wind turbine model in OpenFAST.&rdquo; <span class="venue">Wind Energy Science, 2024.</span> <a href="https://doi.org/10.5194/wes-9-1791-2024">DOI</a></li>
           <li>Bergua, R., Branlard, E., et al. &ldquo;OC6 Project Phase III: validation of the aerodynamic loading on a wind turbine rotor undergoing large motion caused by a floating support structure.&rdquo; <span class="venue">Wind Energy Science, 2023.</span> <a href="https://doi.org/10.5194/wes-8-465-2023">DOI</a></li>
@@ -261,7 +261,7 @@
     <div class="topic" id="misc">
       <div class="text">
         <h3>Other topics</h3>
-        <p>Other work includes the retrieval of wind statistics from the average Doppler spectrum of a continuous-wave lidar, the nonlinear yaw response of tail fins for small wind turbines, and a machine-learning model of unsteady aerodynamics and dynamic stall.</p>
+        <p>Wind energy research also involves measuring the wind, for example with lidar, which measures wind speed from the light scattered by particles in the air; designing components such as the tail fins that keep small wind turbines aligned with the wind; and improving aerodynamic models with data-driven methods. Other work includes the retrieval of wind statistics from the average Doppler spectrum of a continuous-wave lidar, the nonlinear yaw response of tail fins for small wind turbines, and a machine-learning model of unsteady aerodynamics and dynamic stall.</p>
         <ul class="papers">
           <li>Branlard, E., Pedersen, A., Mann, J., Angelou, N., Fischer, A., Mikkelsen, T., et al. &ldquo;Retrieving wind statistics from average spectrum of continuous-wave lidar.&rdquo; <span class="venue">Atmospheric Measurement Techniques, 2013.</span> <a href="https://doi.org/10.5194/amt-6-1673-2013">DOI</a></li>
           <li>Khedr, A., Hammam, M., Gupta, A., Branlard, E., Castellani, F., Wood, D. H. &ldquo;The nonlinear behaviour of generic tail fins for small wind turbines.&rdquo; <span class="venue">Journal of Renewable and Sustainable Energy, 2025.</span> <a href="https://doi.org/10.1063/5.0217729">DOI</a></li>
